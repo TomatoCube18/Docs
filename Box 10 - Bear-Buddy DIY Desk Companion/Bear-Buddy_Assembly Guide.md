@@ -153,23 +153,25 @@
   ## What You'll Need
 
   - 1 × Bear-Buddy electronics board (ESP32-C3 SuperMini, fully soldered)
-  - 2 × Pieces of electrical tape
   - 1 × 3D-printed Bear-Buddy body
   - 1 × 3D-printed nose
   - 3 × M3 nylon standoffs
   - 3 × M3 × 6 mm nylon screws
   - The display panel from Part A
   - The acrylic backing from Part B
+  - 2 × Small pieces of electrical tape (or cloth tape or Kapton tape as alternatives)
 
   <img src="assets\3.Parts.png" style="zoom:67%;"/>
 
   
 
-  ## 1. Protect the Wire Connections
+  ## 1. Protect the Wire Connections (Optional)
 
   Start with the electronics board. Place a piece of electrical tape over the soldered wire connections.
 
   This helps keep the wires in place and reduces strain on the solder joints while you're putting everything together.
+
+  **Note:** If you don't have electrical tape, cloth tape, masking tape or clear stationery tape can also be used to hold the insulated wires in place. This step is optional but recommended for added protection during assembly.
 
   <img src="assets\3.Wire.png" style="zoom:80%;" />
 
@@ -221,6 +223,8 @@
 
   Make sure the matrix stays flat and properly aligned.
 
+  **Note:** Cloth tape or Kapton tape can also be used as alternatives to electrical tape. 
+
   <img src="assets\3.Tape.png" style="zoom:80%;" />
 
   
@@ -268,7 +272,7 @@
   ## What's Next?
 
   Head over to the [Bear-Buddy Getting Started & Programming Guides](https://github.com/TomatoCube18/Docs/tree/main/Box 10 - Bear-Buddy DIY Desk Companion) to get your Bear-Buddy up and running.
-
+  
   You'll find resources to help you get started with programming and exploring what your little companion can do.
-
+  
   **Happy making!**
