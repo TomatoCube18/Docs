@@ -171,7 +171,7 @@
 
   This helps keep the wires in place and reduces strain on the solder joints while you're putting everything together.
 
-  **Note:** If you don't have electrical tape, cloth tape, masking tape or clear stationery tape can also be used to hold the insulated wires in place. This step is optional but recommended for added protection during assembly.
+  **Note:** If you don't have electrical tape, cloth tape or Kapton tape can also be used to hold the insulated wires in place. This step is optional but recommended for added protection during assembly.
 
   <img src="assets\3.Wire.png" style="zoom:80%;" />
 
