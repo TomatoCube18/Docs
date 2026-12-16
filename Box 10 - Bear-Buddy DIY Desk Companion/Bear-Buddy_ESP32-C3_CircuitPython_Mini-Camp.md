@@ -2,7 +2,7 @@
 
 
 
-Last Updated: 2nd Nov 2026
+Last Updated: 16th Dec 2026
 
 ### Chapter 1:
 
@@ -158,7 +158,7 @@ dir(board)
 #### 2.4: ⭐ Installing Libraries Without a CIRCUITPY Drive
 This is the single most important setup step, and the biggest difference from the Raspberry Pico board. On the Pico you drag `.mpy` files onto a drive. On the ESP32-C3 you **upload** them through Thonny's Files pane instead. Do this once and the rest of the camp is easy.
 
-1. Download and unzip the latest from [CircuitPython Library Bundle](https://circuitpython.org/libraries) (the **Bundle for Version 10.x**) or the [Tested CircuitPython Library Version - 20261003](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/download/20261003/adafruit-circuitpython-bundle-10.x-mpy-20261003.zip) on your computer. Keep the **Bear-Buddy library pack** from your kit unzipped too.
+1. Download and unzip the latest from [CircuitPython Library Bundle](https://circuitpython.org/libraries) (the **Bundle for Version 11.x**) or the [Tested CircuitPython Library Version - 20261216](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/download/20261003/adafruit-circuitpython-bundle-11.x-mpy-20261216.zip) on your computer. Keep the **Bear-Buddy library pack** from your kit unzipped too.
 2. In Thonny, open **View > Files**.
 3. In the **bottom (device)** pane, if there is no `lib` folder, right-click → **New directory…** → name it `lib`.
 4. In the **top (computer)** pane, browse into the bundle's `lib/` folder and find the library a chapter asks for.
