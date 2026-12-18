@@ -9,7 +9,7 @@ Last Updated: 17th Dec 2026
 
 #### 1.1: Introduction to MicroBlocks Programming
 
-In this mini-camp, we will learn **MicroBlocks** using the **Bear-Buddy**, a solder-it-yourself desk companion built around the **RP2040 Zero** board! This is a hands-on heavy, easy to follow guided workshop for **complete beginners** - no typing, no syntax errors, just snapping blocks together. If you have used **Scratch** before, you're already ahead! Now it's time to make your blocks interact with the real world: **Buttons**, **LEDs**, **Sound**, a glowing **NeoPixel matrix**, an **Infrared remote**, and so much more.
+In this mini-camp, we will learn **MicroBlocks** using the **Bear-Buddy**, a solder-it-yourself desk companion built around the **RP2040-Zero** board! This is a hands-on heavy, easy to follow guided workshop for **complete beginners** - no typing, no syntax errors, just snapping blocks together. If you have used **Scratch** before, you're already ahead! Now it's time to make your blocks interact with the real world: **Buttons**, **LEDs**, **Sound**, a glowing **NeoPixel matrix**, an **Infrared remote**, and so much more.
 
 By the end of this guide, you'll be able to program your **fully assembled Bear-Buddy** complete with lights, sound, a scrolling pixel face, controllable via a remote control, and even use it as a clock using an I²C character display.
 
@@ -52,42 +52,46 @@ Everything on Bear-Buddy is already wired to a fixed predefined pin on the RP204
 | Peripheral                           | RP2040 Pin(s) | MicroBlocks pin number |
 | ------------------------------------ | ---------------------- | ---------------------- |
 | **Simple LED**                       | `GP29`                  | `29`                    |
-| **Button A** (also BOOT / strap)     | `GP28`                  | `28`                    |
+| **Button A**     | `GP28`                  | `28`                    |
 | **Button B**                         | `GP8`                  | `8`                    |
 | **Buzzer**                           | `GP3`                 | `3`                   |
-| **NeoPixel 5×5 Matrix** (serpentine) | `GP16`                  | `16`                    |
+| **NeoPixel 5×5 Matrix** (serpentine) | `GP6`                   | `6`                     |
+| **Onboard NeoPixel** (on the RP2040-Zero) | `GP16`             | `16`                    |
 | **IR Receiver**                      | `GP15`                 | `15`                   |
 | **I²C bus**                          | `SDA = GP4`, `SCL = GP5` | handled automatically |
 
 ![1.3.1%20-%20BearBuddy_Pico_Pinout](assets/1.3.1%20-%20BearBuddy_Pico_Pinout.png)
 
 > 💡 Note:
-> Keep this table handy. Whenever a chapter says "pin 7", it is talking about one of the pins above.
+> Keep this table handy. Whenever a chapter says "pin 6", it is talking about one of the pins above.
 
-#### 1.4: Meet the RP2040 Zero board
+#### 1.4: Meet the RP2040-Zero board
 
-Bear-Buddy's "brain" is a tiny off-the-shelf **RP2040 Zero** development board, soldered onto the bear PCB through its pin headers. Smaller than a postage stamp, it still packs a surprising amount:
+Bear-Buddy's "brain" is a tiny off-the-shelf **RP2040-Zero** development board, soldered onto the bear PCB through its pin headers. Smaller than a postage stamp, it still packs a surprising amount:
 
-- A **dual-core 32-bit ARM Cortex-M0+** processor running at up to **133 MHz** (overclockable to 200+ MHz)
-- **8 Programmable I/O (PIO)** state machines for custom high-speed hardware interfaces 
+- A **dual-core 32-bit ARM Cortex-M0+** processor running at up to **133 MHz**
+- **8 Programmable I/O (PIO)** state machines for custom high-speed hardware interfaces (used behind the scenes for the NeoPixels)
 - A **USB-C** connector for power, drag-and-drop flashing, and talking to the MicroBlocks IDE
-- **264 KB** SRAM and **2 MB to 16 MB** of external flash storage (varies by board; standard Pico has 2 MB)
+- **264 KB** SRAM and **2 MB** of external flash storage
 
-Every Bear-Buddy peripheral is wired to a fixed pin (see §1.3), but it is worth knowing the three things already on the Zero *itself*: two buttons and a NeoPixel LED. You'll use one of this during this camp.
+Every Bear-Buddy peripheral is wired to a fixed pin (see §1.3), but it is worth knowing the three things already on the Zero *itself*: two buttons and a NeoPixel LED. You'll use them during this camp.
 
 ##### 🔘 The Two Onboard Buttons: BOOT and RESET
 
-On the RP2040 Zero board you'll find two small tactile buttons, usually marked **BOOT**  and **RESET** .
+On the RP2040-Zero board you'll find two small tactile buttons, marked **BOOT** and **RESET**.
 
 | Button    | Connected to       | What it does                                                 |
 | --------- | ------------------ | ------------------------------------------------------------ |
-| **RESET** | `EN` (chip enable) | Restarts the board instantly and re-runs every `when started` script, like switching it off and on again. |
-| **BOOT**  | Strapping pin      | Held *during* reset / power-up, it drops the chip into **download mode** so new firmware can be drag-and-drop and flashed (see §2.2). While your program is already running, it does nothing special. |
+| **RESET** | `RUN` (chip reset) | Restarts the board instantly and re-runs every `when started` script, like switching it off and on again. |
+| **BOOT**  | The flash chip's select line (`QSPI_SS`) | Held *during* reset / power-up, it starts the RP2040's built-in **UF2 bootloader**: the board appears as a drive called `RPI-RP2`, ready for new firmware (see §2.2). While your program is running it does nothing, because it isn't connected to a GPIO pin. |
+
+> 💡 Note:
+> Unlike the ESP32-C3 Bear-Buddy, **Button A is not the BOOT button** on this board. To flash firmware, use the BOOT button on the RP2040-Zero itself.
 
 Two handy habits for the whole camp:
 
 - **Program acting weird? Click the red STOP sign** in the MicroBlocks IDE, or **tap RESET** on the board.
-- **Need to re-flash or recover a stuck board?** Hold BOOT, tap RESET (or replug USB), then release BOOT.
+- **Need to re-flash or recover a stuck board?** Hold BOOT, tap RESET (or replug USB), then release BOOT. The `RPI-RP2` drive appears.
 
 
 
@@ -98,7 +102,7 @@ Two handy habits for the whole camp:
 
 ##### 2.1.1: 🧰 What You'll Need to get started:
 
-- Your assembled **Bear-Buddy** (with an installed RP2040 Zero development board)
+- Your assembled **Bear-Buddy** (with an installed RP2040-Zero development board)
 - A **USB-C** cable (a *data* cable, not charge-only)
 - **Google Chrome** or **Microsoft Edge** on a laptop or desktop
 - The MicroBlocks IDE, either:
@@ -110,37 +114,35 @@ Two handy habits for the whole camp:
 
 MicroBlocks needs a small piece of firmware (the **MicroBlocks virtual machine**) on Bear-Buddy before the IDE can talk to it. Use the TomatoCube build: it already knows where Bear-Buddy's LED, buttons, I²C bus and NeoPixel matrix are.
 
-##### 🔘 Entering Download (Bootloader) Mode
+##### 🔘 Entering the UF2 Bootloader
 
-Some computers need the board put into download mode before flashing:
+To install (or update) the MicroBlocks firmware, start the board in its bootloader:
 
-1. Press and **hold Boot Button **.
-2. While still holding it, plug the USB-C cable in (or tap the **RESET button**).
-3. Release **Boot Button**.
-4. Wait and Check for **`RPI-RP2`** drive to appear (usually containing `INDEX.HTM` and `INFO_UF2.TXT`).
+1. Press and **hold the BOOT button** on the RP2040-Zero.
+2. While still holding it, plug the USB-C cable in (or tap the **RESET** button).
+3. Release **BOOT**.
+4. A drive called **`RPI-RP2`** appears on your computer (it contains `INDEX.HTM` and `INFO_UF2.TXT`).
 
 The board is now waiting to receive firmware.
 
-##### Flashing with the Web Loader
+##### Flashing with your Computer
 
-1. Open **Google Chrome** or **Microsoft Edge** (they support Web Serial).
-2. Go to the **TomatoCube RP2040 Firmware File** from [RP2040_Microblocks firmware Repo](assets/RP2040_Firmware/TomatoCube%20MicroBlocks%20VM%20Firmware%20on%20RP2040.md)
-3. **Which board do you have?** - choose the **5x5 NeoPixel matrix** version (Bear-Buddy).
-4. **What should it run?** - choose **MicroBlocks**.
-5. Drag-and-drop the **.uf2** firmware file onto the **`RPI-RP2`** to  **Flash the firmware**, wait for the transfer to complete.
-7. The drive will unmount and the board will reboot automatically, if it doesn't do so, tap **RESET** (or unplug and replug).
+1. Download the **TomatoCube MicroBlocks `.uf2` firmware for Bear-Buddy (RP2040)** from the [RP2040_Microblocks firmware Repo](assets/RP2040_Firmware/TomatoCube%20MicroBlocks%20VM%20Firmware%20on%20RP2040.md).
+2. Drag-and-drop the `.uf2` file onto the **`RPI-RP2`** drive and wait for the copy to finish.
+3. The `RPI-RP2` drive disappears and the board restarts by itself. If it doesn't, tap **RESET** (or unplug and replug).
 
 ✅ When it finishes, Bear-Buddy is running MicroBlocks and is ready to connect.
 
 > 💡 Note:
-> Always use the **TomatoCube** MicroBlocks build from the TomatoCube Firmware website. A generic RP2040 build won't know that the NeoPixel matrix lives on pin 26 or that Button A & B is on pin 28 & 8.
+> - Your computer may complain that `RPI-RP2` was "not ejected properly". That's normal, because the board disconnects the drive itself after flashing.
+> - Always use the **TomatoCube** MicroBlocks build. A generic RP2040 build won't know that the NeoPixel matrix lives on pin 6, or that Buttons A and B are on pins 28 and 8.
 
 #### 2.3: Connecting to the MicroBlocks IDE
 
 1. Plug Bear-Buddy into your computer with the USB-C cable.
 2. Open the MicroBlocks IDE (https://microblocks.fun/run, or the desktop app).
-3. Close any other program using the board (Thonny, Arduino IDE, the web flasher tab, a serial monitor).
-4. Click the **USB / connect icon** at the top of the IDE. In the browser version, a pop-up appears: choose your board's serial port (e.g. *USB JTAG/serial debug unit*) and click **Connect**.
+3. Close any other program using the board (Thonny, Arduino IDE, a serial monitor).
+4. Click the **USB / connect icon** at the top of the IDE. In the browser version, a pop-up appears: choose your board's serial port (e.g. *USB Serial Device (COM5)* on Windows, or `usbmodem...` on macOS) and click **Connect**.
 
    ![2.3.0%20-%20MB_Connect](assets/2.3.0%20-%20MB_Connect.png)
 5. When the connection succeeds, the icon gets a **green circle** and the board name appears in the IDE.
@@ -164,7 +166,7 @@ The board is now waiting to receive firmware.
 
 #### 2.4: ⭐ Adding Libraries
 
-The basic categories cover pins, timing and logic. For things like the buzzer melodies, NeoPixels or the IR remote, we add a **library**. This is the MicroBlocks equivalent of uploading `.mpy` files in CircuitPython, but it is just a couple of clicks:
+The basic categories cover pins, timing and logic. For things like the buzzer melodies, NeoPixels or the IR remote, we add a **library**. This is the MicroBlocks equivalent of copying `.mpy` library files onto the `CIRCUITPY` drive in CircuitPython, but it is just a couple of clicks:
 
 1. In the bottom left of the IDE, click the **+** next to **Libraries**.
 2. The library browser opens. Libraries are grouped in folders (e.g. *Sound*, *Displays*, *Input*, *Other*).
@@ -241,7 +243,7 @@ when started
 Just like `print()` in Python, `say` is an indispensable debugging tool: it gives real-time feedback over USB with no extra hardware, letting you check input states, counters and program flow.
 
 > 💡 Note:
-> You can also click any **reporter** (rounded) block on its own, e.g. `read digital pin (4)`, and MicroBlocks shows its current value right there. Try it with the buttons in Chapter 3!
+> You can also click any **reporter** (rounded) block on its own, e.g. `read digital pin (8) pull (up)`, and MicroBlocks shows its current value right there. Try it with the buttons in Chapter 3!
 
 #### 2.7: Analog Output - LED Fading
 
@@ -298,7 +300,7 @@ when started
       set pin (29) to (brightness)
       wait (10) millisecs
     for (brightness) in (range (0) to (1023) by (16))
-      set pin (29) to (1023 - brightness)
+      set pin (29) to ((1023) − (brightness))     -- count down: 1023 ... 0
       wait (50) millisecs
 ```
 
@@ -376,12 +378,12 @@ Because the button is **active-low**, the pin reads `true` (HIGH) when idle and 
 
 - `when <button A> pressed` - Hat block: runs its script **once per press** (it waits for a fresh press, so you don't need to handle "edges" yourself).
 - `button A` / `button B` - Reporter: `true` while the button is held.
-- `read digital pin (4)` - Reads a pin directly, `true` = HIGH, `false` = LOW.
+- `read digital pin (8) pull (up)` - Reads a pin directly, `true` = HIGH, `false` = LOW. `pull (up)` turns on the pin's internal pull-up resistor, so the pin reads HIGH while the button is not pressed.
 - `not < >` - Flips true to false and vice versa.
 - `when < >` (in **Control**) - A general hat block: runs whenever *any* condition becomes true.
 
 > 💡 Note:
-> **Button A doubles as the BOOT pin.** Pressing it *during power-up / reset* puts the board into flashing mode. Pressing it while your program is already running is perfectly safe and just acts as a normal button.
+> On the RP2040 Bear-Buddy, **Button A is an ordinary button**. It does not put the board into flashing mode; that's the job of the BOOT button on the RP2040-Zero (§1.4).
 
 ### Chapter 4:
 
@@ -573,7 +575,7 @@ The TomatoCube MicroBlocks build gives you **two** ways to drive the matrix, and
 | **LED Display** (*Displays* folder) | Pictures, faces, scrolling text, plotting x/y points | A 5×5 grid, like the micro:bit |
 
 > 💡 Note:
-> Use **one or the other in a program**, not both at the same time, since they both drive pin 7.
+> Use **one or the other in a program**, not both at the same time, since they both drive pin 6.
 
 ##### 📍 NeoPixel Pin Mapping
 
@@ -585,7 +587,7 @@ The TomatoCube MicroBlocks build gives you **two** ways to drive the matrix, and
 
 ##### 📦 Add the NeoPixel Library from the cloud
 
-Using **§2.4**, add the **NeoPixel Serpentine** library from the cloud. (Remember to Choose **Cloud** and install the library from the following Github link): [NeoPixel Serpentine - https://raw.githubusercontent.com/TomatoCube18/test/main/NeoPixelTomatoCube.ubl](https://raw.githubusercontent.com/TomatoCube18/test/main/NeoPixelTomatoCube.ubl)
+Using **§2.4**, add the **NeoPixel Serpentine** library from the cloud: in the library browser choose **Cloud**, then paste in this GitHub link: [NeoPixel Serpentine - https://raw.githubusercontent.com/TomatoCube18/test/main/NeoPixelTomatoCube.ubl](https://raw.githubusercontent.com/TomatoCube18/test/main/NeoPixelTomatoCube.ubl)
 
 ![5.2.1%20-%20MB_NeoPixel_Library](assets/5.2.1%20-%20MB_NeoPixel_Library.png)
 
@@ -657,9 +659,9 @@ when started
 
 
 
-#### 5.4: 💡 The RP2040 Zero Onboard NeoPixel LED - Your Free Second Debug LED
+#### 5.4: 💡 The RP2040-Zero Onboard NeoPixel LED - Your Free Second Debug LED
 
-The RP2040 also carries its own small **NeoPixel LED on `GP16`**, which is *separate* from Bear-Buddy's NeoPixel Matrix LED on `GP6`. That means you actually have **two sets** of NeoPixel LEDs to play with: the big Matrix on the bear's body (`GP6`) and this tiny one on the brain board (`GP6`). The onboard one makes an excellent **second debugging indicator**, e.g. blink `GP16` to signal "this script just ran" while `GP6` or the Bear-Buddy's Nose Simple LED shows something else.
+The RP2040-Zero also carries its own single **NeoPixel LED on `GP16`**, which is *separate* from Bear-Buddy's 5×5 matrix on `GP6`. That means you have **two** sets of NeoPixels to play with: the big matrix on the bear's board (`GP6`) and this tiny one on the brain board (`GP16`). The onboard one makes an excellent **second debugging indicator**, e.g. blink it to signal "this script just ran" while the matrix or the nose LED shows something else.
 
 ![5.6.1%20-%20MB_Blink_OnBoard_pico](assets/5.6.1%20-%20MB_Blink_OnBoard_pico.png)
 
@@ -672,6 +674,10 @@ when started
     set all NeoPixels color (color r (80) g (0) b (0))     -- Red
     wait (500) millisecs
 ```
+
+> 💡 Note:
+> - The NeoPixel library drives **one strip at a time**: `attach` chooses which. To use the onboard LED and the matrix in the same program, `attach` the one you want just before you use it.
+> - On some RP2040-Zero boards the onboard LED has its **red and green swapped**, so a "red" colour shows up green. That's the LED, not your code.
 
 
 
@@ -707,7 +713,7 @@ when started
 Patterns used in the screenshot (`#` = lit):
 
 ```text
- SMILE       BIG HEART    SMALL HEART
+ HAPPY       HEART        SMALL HEART
  . . . . .   . # . # .    . . . . .
  . # . # .   # # # # #    . # . # .
  . . . . .   # # # # #    . # # # .
@@ -737,10 +743,10 @@ The LED Display library can also **scroll text** across the matrix, letter by le
 when started
   forever
     scroll text [Hello,BearBuddy!]
-		wait (100) millisecs
+    wait (100) millisecs
 ```
 
-That's it - one block! 🎉
+That's it - one block does all the work! 🎉
 
 ##### 🧪 Key Blocks
 
@@ -749,7 +755,7 @@ That's it - one block! 🎉
 - `display character [ ]` - Shows a single letter or digit, without scrolling.
 
 > 💡 Note:
-> Try `scroll text` with a **number** or a **variable** dropped into the slot, you will quickly realize the cost & limitation of running a MicroBlocks VM on a RP2040 processor, an occasional flashing of the NeoPixel Pixel which will not be seen when we develop the same example in circuitPython or C/C++. But, as with many open-source software, future relase of the firmware might bring with it optimization, so hopefully this will go away in future releases.
+> Try `scroll text` with a **number** or a **variable** dropped into the slot. You may notice an occasional **flicker** on the matrix while text scrolls. That's a current limitation of the MicroBlocks VM on the RP2040; the same example in CircuitPython or C/C++ doesn't flicker. As with much open-source software, future firmware releases may well fix it.
 
 
 
@@ -814,12 +820,12 @@ when started
   attach (25) LED NeoPixel strip to pin (6)
   clear NeoPixels
   set (led on) to <false>
-  et digital pin (3) to (led on)
+  set digital pin (29) to (led on)
   forever
     set (code) to (receive IR code)
     if <(code) = (64)>                     -- POWER (replace with your code!)
       set (led on) to <not (led on)>
-      set digital pin (3) to (led on)
+      set digital pin (29) to (led on)
       say [Power -> toggle LED]
     else if <(code) = (25)>                -- button 1
       set all NeoPixels color (color r (80) g (0) b (0))     -- red
@@ -867,7 +873,7 @@ In MicroBlocks, I²C addresses are typed as **decimal** numbers:
 
 | Device              | Address (hex) | Address (decimal, for MicroBlocks) |
 | ------------------- | ------------- | ---------------------------------- |
-| 1602 LCD (backpack) | `0x27`        | `39`                               |
+| 1602 LCD (backpack) | `0x27` (or `0x3F`) | `39` (or `63`)                |
 | DS1307 RTC          | `0x68`        | `104`                              |
 
 #### 7.2: Finding Devices & "Hello World" on the LCD
@@ -883,7 +889,7 @@ when started
   say (i2c get device (39) register (0))
 ```
 
-Click it: a value of `0` or more means the LCD answered at `39` (0x27). A negative number means "nobody home", so try `63` (0x3F) instead, if a value of `0` is returned then... 😱.
+Click it: a value of `0` or more means the LCD answered at `39` (0x27). A negative number means "nobody home", so try `63` (0x3F) instead. If both give a negative number... 😱 check that the Grove cable is pushed in firmly at both ends.
 
 ##### 📦 Add the LCD Library
 
@@ -907,7 +913,7 @@ when started
 ##### 🧪 Key Blocks
 
 - `i2c get device ( ) register ( )` - Read one byte from an I²C device (also a quick "is it there?" test).
--  write [ ] on LCD Line ( )` - Prints text at a specific row (1 or 2).
+- `write [ ] on LCD Line ( )` - Prints text on a line (1 or 2).
 - `clear LCD` - Wipes the screen.
 
 #### 7.3: What Students Can Try Next
@@ -931,21 +937,7 @@ The **DS1307** RTC module which fits snugly behind the 1602 Character LCD solves
 
 ##### 🧠 Talking to the DS1307
 
-Luckily for us. the existing Real Time Clock library that comes with microblocks supports the DS1307, we will use the library to communicate with the DS1307 over the **I²C** communication bus, shared with the LCD display.
-
-The clock keeps the time in **registers** (numbered memory slots) at address `104` (0x68):
-
-| Register | Holds | Notes |
-| -------- | ----- | ----- |
-| `0` | Seconds | Top bit is the "clock halt" flag - keep it 0 |
-| `1` | Minutes | |
-| `2` | Hours | 24-hour mode |
-| `3` | Day of week | 1 to 7 |
-| `4` | Date | 1 to 31 |
-| `5` | Month | 1 to 12 |
-| `6` | Year | 0 to 99 (i.e. 2000 to 2099) |
-
-
+Luckily for us, the **Real Time Clock** library that comes with MicroBlocks supports the DS1307. We will use it to talk to the DS1307 over the **I²C** bus, shared with the LCD.
 
 ##### 📦 Add the Real Time Clock Library
 
@@ -953,10 +945,8 @@ Using **§2.4**, add the **Real Time Clock** library (in the *Others* folder).
 
 ![8.1.1%20-%20MB_RTC_Library](assets/8.1.1%20-%20MB_RTC_Library.png)
 
-
-##### 🔢 BCD - Binary Coded Decimal
-
-The DS1307 stores numbers in **BCD**: each decimal digit gets its own 4 bits. So the number **45** is stored as `0100 0101` - a `4` in the top half and a `5` in the bottom half. We need two small custom blocks to convert back and forth (make them in **My Blocks**, see §5.3). The `>>`, `<<` and `&` blocks are in **Operators** (click the arrow on the `mod`/math blocks to find the bitwise ones):
+> 💡 Note:
+> Curious what the library does behind the scenes? **§10.2** talks to the DS1307 directly with raw I²C blocks, and shows how the chip stores the time in **BCD**.
 
 #### 8.2: Setting & Reading the Time
 
@@ -964,22 +954,20 @@ The DS1307 stores numbers in **BCD**: each decimal digit gets its own 4 bits. So
 
 ![8.2.1%20-%20MB_RTC_SetTime](assets/8.2.1%20-%20MB_RTC_SetTime.png)
 
-Change the numbers to the current date and time, then **click this script once**:
+Change the numbers to the current date and time, then **press Button B once**:
 
 ```text
 when started
   Init Clock (DS1307)
+
 when <button B> pressed
-  set year (2026) month (11) day (2)			-- year (20)26, month, date
-  set day of week (1)    									-- day of week
-  set hours (5) minutes (0) seconds (0)   -- hours (24h)
+  set year (2026) month (11) day (2)      -- year, month, date
+  set day of week (1)                     -- day of week
+  set hours (5) minutes (0) seconds (0)   -- 24-hour time
   say [Clock Set!]
 ```
 
-We put it under `when <button B> pressed` so it doesn't run by accident when Bear-Buddy powers up. Press Button B once to set the time.
-
-> 💡 Note:
-> Writing the seconds register **last** also clears the "clock halt" flag, which starts a brand-new DS1307 ticking.
+We put it under `when <button B> pressed` so it doesn't run by accident every time Bear-Buddy powers up.
 
 ##### 🕐 Read the clock
 
@@ -989,7 +977,7 @@ We put it under `when <button B> pressed` so it doesn't run by accident when Bea
 
 ```text
 when started
-	Init Clock (DS1307)
+  Init Clock (DS1307)
   forever
     say (clock [time (H:M:S)])
     wait (1000) millisecs
@@ -999,8 +987,8 @@ when started
 
 #### 8.3: A Real Clock - Time on the LCD
 
-Finally, let's put the whole chapter together: read the RTC and show a live clock on the 1602 LCD. 
-It will display "Bear-Clock: 2026" on LCD `row 1` and "(02/11) 05:17" on LCD `row 2`.
+Finally, let's put the whole chapter together: read the RTC and show a live clock on the 1602 LCD.
+It shows `Bear-Clock: 2026` on LCD line 1 and something like `(2/11) 05:17:32` on LCD line 2.
 
 ![8.3.1%20-%20MB_LCD_Clock](assets/8.3.1%20-%20MB_LCD_Clock.png)
 
@@ -1008,10 +996,10 @@ It will display "Bear-Clock: 2026" on LCD `row 1` and "(02/11) 05:17" on LCD `ro
 
 ```text
 when started
-	Init Clock (DS1307)
-  write [join [Bear-Clock: ] (clock [year]) ] on LCD Line (1)
+  Init Clock (DS1307)
+  write (join [Bear-Clock: ] (clock [year])) on LCD Line (1)
   forever
-    write [join [(] (clock [day]) [/] (clock [month]) [)] [ ] (clock [time (H:M:S)]) ] on LCD Line (2)
+    write (join [(] (clock [day]) [/] (clock [month]) [) ] (clock [time (H:M:S)])) on LCD Line (2)
     wait (500) millisecs
 ```
 
@@ -1044,7 +1032,7 @@ Mix the chapters, break things, and try again, that is exactly how makers learn.
 
 Once you're comfortable with MicroBlocks, you're ready to **type** your programs. The **Bear-Buddy CircuitPython Mini-Camp** walks through *every project in this guide* again, in Python. Because you already know what each project should do, you can focus on learning the code.
 
-To switch, reflash Bear-Buddy with **CircuitPython** using the web loader (§2.2), and pick **CircuitPython** instead of MicroBlocks. You can always come back to MicroBlocks the same way.
+To switch, put Bear-Buddy into the UF2 bootloader (§2.2) and drag the **CircuitPython** `.uf2` onto the `RPI-RP2` drive instead (see §2.2 of the CircuitPython Mini-Camp). You can always come back to MicroBlocks the same way.
 
 Happy building! 🐻
 
@@ -1163,12 +1151,12 @@ when started
 | Pause | `wait ( ) millisecs` | Control |
 | Turn a pin on/off | `set digital pin ( ) to < >` | Pins |
 | Dim an LED (PWM) | `set pin ( ) to (0-1023)` | Pins |
-| Read a pin | `read digital pin ( )` | Pins |
+| Read a pin | `read digital pin ( ) pull ( )` | Pins |
 | React to a button | `when <button A> pressed` | Input / Control |
 | Show a value in the IDE | `say [ ]` / `graph ( )` | Output |
 | Play a tone | `play note [ ] octave ( ) for ( ) ms` | Tone library |
 | Play a tune | `play ringtone [ ]` | Ringtone library |
-| Light NeoPixels | `set all NeoPixels color ( )` | NeoPixel library |
+| Light NeoPixels | `set all NeoPixels color ( )` | NeoPixel Serpentine library |
 | Draw on the matrix | `display [grid]` / `plot x y` | LED Display library |
 | Scroll text | `scroll text [ ]` | LED Display library |
 | Read the IR remote | `receive IR code` | IR Remote library |
