@@ -104,7 +104,7 @@ Two handy habits for the whole camp:
 - The MicroBlocks IDE, either:
   - the **online editor** at https://microblocks.fun/run (nothing to install), *or*
   - the **desktop app** from https://microblocks.fun/download (Windows, macOS, Linux)
-- The **TomatoCube RP2040 Firmware File** at [RP2040_firmware_ v429.uf2](assets/RP2040_Firmware/TomatoCube%20MicroBlocks%20VM%20Firmware%20on%20RP2040.md)
+- The **TomatoCube RP2040 Firmware File** from [RP2040_Microblocks firmware Repo](assets/RP2040_Firmware/TomatoCube%20MicroBlocks%20VM%20Firmware%20on%20RP2040.md)
 
 #### 2.2: 🚀 Install MicroBlocks on the RP2040
 
@@ -124,7 +124,7 @@ The board is now waiting to receive firmware.
 ##### Flashing with the Web Loader
 
 1. Open **Google Chrome** or **Microsoft Edge** (they support Web Serial).
-2. Go to the **TomatoCube RP2040 Firmware File** at [RP2040_firmware_ v429.uf2](assets/RP2040_Firmware/TomatoCube%20MicroBlocks%20VM%20Firmware%20on%20RP2040.md)
+2. Go to the **TomatoCube RP2040 Firmware File** from [RP2040_Microblocks firmware Repo](assets/RP2040_Firmware/TomatoCube%20MicroBlocks%20VM%20Firmware%20on%20RP2040.md)
 3. **Which board do you have?** - choose the **5x5 NeoPixel matrix** version (Bear-Buddy).
 4. **What should it run?** - choose **MicroBlocks**.
 5. Drag-and-drop the **.uf2** firmware file onto the **`RPI-RP2`** to  **Flash the firmware**, wait for the transfer to complete.
