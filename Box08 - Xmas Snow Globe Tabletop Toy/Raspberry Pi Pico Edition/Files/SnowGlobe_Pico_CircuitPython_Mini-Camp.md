@@ -1022,7 +1022,7 @@ finally:  # unlock the i2c bus when ctrl-c'ing out of the loop
 # Our peripheral board's OLED defaults to I2C address 0x3C. Adjust 'device_address' if necessary.
 display_bus = I2CDisplayBus(i2c, device_address=0x3C)
 WIDTH = 128
-HEIGHT = 32  # Change to 64 if needed
+HEIGHT = 64
 BORDER = 5
 display = adafruit_displayio_ssd1306.SSD1306(display_bus, width=WIDTH, height=HEIGHT, rotation=180)
 
