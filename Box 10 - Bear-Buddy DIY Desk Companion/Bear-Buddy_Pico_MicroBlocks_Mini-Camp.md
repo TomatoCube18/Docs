@@ -141,6 +141,7 @@ The board is now waiting to receive firmware.
 2. Open the MicroBlocks IDE (https://microblocks.fun/run, or the desktop app).
 3. Close any other program using the board (Thonny, Arduino IDE, the web flasher tab, a serial monitor).
 4. Click the **USB / connect icon** at the top of the IDE. In the browser version, a pop-up appears: choose your board's serial port (e.g. *USB JTAG/serial debug unit*) and click **Connect**.
+
    ![2.3.0%20-%20MB_Connect](assets/2.3.0%20-%20MB_Connect.png)
 5. When the connection succeeds, the icon gets a **green circle** and the board name appears in the IDE.
 
