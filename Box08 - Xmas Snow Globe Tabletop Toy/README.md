@@ -1,5 +1,22 @@
 ## Box08 - X'mas Snow Globe TableTop Toy
 
+> [!TIP]
+> **📢 ATTENTION SNOW GLOBE KIT OWNERS - FREE ACRYLIC PAINTS!**
+>
+> Already purchased our Snow Globe Project Kit?
+> Come and collect a fresh set of acrylic paints **for FREE!**
+>
+> 📅 **Saturday, 26 December 2026**
+>
+> 📍 **Gelugor, Penang**
+>
+> We'll also be hosting an open maker clinic where you can
+> build at your own pace, ask questions and exchange ideas
+> in a relaxed, friendly setting.
+>
+> 👉 [More information and event details](https://eventsize.com/event/boxing-day-snowglobe-project)
+>
+> 
 <img src="Images/SnowGlobe_Box.PNG" alt="IMG_5882_Posting" width="500" height="auto"/>
 
 A programmable electronic snow globe with a festive winter scene, perfect for learning embedded systems and making your holiday decorations interactive. ❄️🎅✨ The SnowGlobe TableTop Toy comes in three different variants, each carefully thought out to align with various coding/maker skill level.
