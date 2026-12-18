@@ -1,8 +1,8 @@
-## 🐻 ESP32-C3 Bear-Buddy D.I.Y Desktop Companion -  CircuitPython Mini-Camp 
+## 🐻 ESP32-C3 Bear-Buddy D.I.Y Desktop Companion -  CircuitPython Mini-Camp
 
 
 
-Last Updated: 16th Dec 2026
+Last Updated: 18th Dec 2026
 
 ### Chapter 1:
 
@@ -28,13 +28,13 @@ While the syntax is similar to standard Python 3, CircuitPython uses special mod
 
 - `board` - pin mapping (e.g. `board.IO3`)
 - `digitalio`, `analogio`, `pwmio` - for physical I/O
-- `neopixel`, `pulseio`, `busio` - CircuitPython libraries for peripherals (hold on to your horses, We will be looking at all of them)
+- `neopixel`, `pulseio`, `busio` - CircuitPython libraries for peripherals (hold on to your horses, we will be looking at all of them)
 
 ##### ⚠️ One Big Difference from the Raspberry Pi Pico
 
 If you have used a Raspberry Pi Pico before, you may remember it shows up on your computer as a USB drive called `CIRCUITPY`, and you install libraries by **dragging and dropping** files onto it.
 
-The **ESP32-C3 does *not* work this way.** It has no USB mass-storage drive. Instead, you edit `code.py` and install libraries **through Thonny** over the USB serial connection. Don't worry, it is only a few clicks different, and [2.4](# 2.4) walks you through it once so every later chapter just says *"install the library (see §2.4)"*.
+The **ESP32-C3 does *not* work this way.** It has no USB mass-storage drive. Instead, you edit `code.py` and install libraries **through Thonny** over the USB serial connection. Don't worry, it is only a few clicks different, and §2.4 walks you through it once so every later chapter just says *"install the library (see §2.4)"*.
 
 #### 1.3: Meet Bear-Buddy & Its Peripherals
 
@@ -55,7 +55,7 @@ Everything on Bear-Buddy is already wired to a fixed predefined pin on the ESP32
 > 💡 Note:
 > Keep this table handy. Whenever a chapter says `board.IO7`, it is talking about one of the pins above.
 
-#### 1.4: Meet the ESP32-C3 Supermini board
+#### 1.4: Meet the ESP32-C3 SuperMini board
 
 Bear-Buddy's "brain" is a tiny off-the-shelf **ESP32-C3 SuperMini** development board, soldered onto the bear PCB through its pin headers. Smaller than a postage stamp, it still packs a surprising amount:
 
@@ -92,10 +92,10 @@ Two handy habits for the whole camp:
 
 ##### 2.1.1: 🧰 What You'll Need to get started:
 
-- Your assembled **Bear-Buddy** (with an installed ESP32-C3 SuperMini develoment board)
+- Your assembled **Bear-Buddy** (with an installed ESP32-C3 SuperMini development board)
 - A **USB-C** cable (a *data* cable, not charge-only)
 - Thonny IDE (Download: https://thonny.org)
-- The **Bear-Buddy 5x5 font file** bundled with your kit [`font5x5.bin - https://www.tomatocube.com/file_dir/misc_files/font5x5.bin`](https://www.tomatocube.com/file_dir/misc_files/font5x5.bin), plus the official latest [CircuitPython Library Bundle](https://circuitpython.org/libraries) or the [Tested CircuitPython Library Version - 20261003](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/download/20261003/adafruit-circuitpython-bundle-10.x-mpy-20261003.zip)
+- The **Bear-Buddy 5x5 font file** bundled with your kit [`font5x5.bin - https://www.tomatocube.com/file_dir/misc_files/font5x5.bin`](https://www.tomatocube.com/file_dir/misc_files/font5x5.bin), plus the official latest [CircuitPython Library Bundle](https://circuitpython.org/libraries) (the **Bundle for Version 11.x**) or the [Tested CircuitPython Library Version - 20261216](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/download/20261216/adafruit-circuitpython-bundle-11.x-mpy-20261216.zip)
 - (For flashing) the CircuitPython firmware for the **ESP32-C3** from https://circuitpython.org/downloads (search *ESP32-C3*), or use the **TomatoCube ESP32-C3 Firmware Flasher** at https://tomatocube.com/file_dir/misc_files/ESP32-C3_Flasher/
 
 #### 2.2: 🚀 Install CircuitPython on the ESP32-C3
@@ -156,9 +156,9 @@ dir(board)
 > Because there is no `CIRCUITPY` drive, your program lives *on the board* as `/code.py`. Open **View > Files** in Thonny: the **top pane** is your computer, the **bottom pane** is Bear-Buddy. That bottom pane is how you create `code.py`, make a `/lib` folder, and upload libraries.
 
 #### 2.4: ⭐ Installing Libraries Without a CIRCUITPY Drive
-This is the single most important setup step, and the biggest difference from the Raspberry Pico board. On the Pico you drag `.mpy` files onto a drive. On the ESP32-C3 you **upload** them through Thonny's Files pane instead. Do this once and the rest of the camp is easy.
+This is the single most important setup step, and the biggest difference from the Raspberry Pi Pico (and the RP2040 Bear-Buddy). On those boards you drag `.mpy` files onto a drive. On the ESP32-C3 you **upload** them through Thonny's Files pane instead. Do this once and the rest of the camp is easy.
 
-1. Download and unzip the latest from [CircuitPython Library Bundle](https://circuitpython.org/libraries) (the **Bundle for Version 11.x**) or the [Tested CircuitPython Library Version - 20261216](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/download/20261003/adafruit-circuitpython-bundle-11.x-mpy-20261216.zip) on your computer. Keep the **Bear-Buddy library pack** from your kit unzipped too.
+1. Download and unzip the latest from [CircuitPython Library Bundle](https://circuitpython.org/libraries) (the **Bundle for Version 11.x**) or the [Tested CircuitPython Library Version - 20261216](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/download/20261216/adafruit-circuitpython-bundle-11.x-mpy-20261216.zip) on your computer. Keep the **Bear-Buddy library pack** from your kit unzipped too.
 2. In Thonny, open **View > Files**.
 3. In the **bottom (device)** pane, if there is no `lib` folder, right-click → **New directory…** → name it `lib`.
 4. In the **top (computer)** pane, browse into the bundle's `lib/` folder and find the library a chapter asks for.
@@ -178,11 +178,14 @@ Your device `/` & `/lib/` folder will gradually fill up, for example:
 ```
 
 > 💡 Note:
-> `.mpy` files are pre-compiled libraries. A few libraries in this camp (like the character-LCD driver) are provided as plain `.py` files in your kit pack, upload them exactly the same way.
+> `.mpy` files are pre-compiled libraries. A few files in this camp are provided as plain `.py` files in your kit pack; upload them exactly the same way.
+
+> ⚠️ Note:
+> **Versions must match.** Use the bundle with the same major version as your CircuitPython (type `import os; os.uname()` in the REPL to check). If the REPL shows `Incompatible .mpy file`, download the matching bundle and upload the library again.
 
 #### 2.5: 👋🏻 Digital Output / Hello-World - Blinking the LED (IO3)
 
-Before we embark on the full journey, we will do a quick test to verify that both hardware and software are set up correctly. Let's start with the **Hello-World of the embedded world**: blinking the on-board LED on `IO3`.
+Before we embark on the full journey, we will do a quick test to verify that both hardware and software are set up correctly. Let's start with the **Hello-World of the embedded world**: blinking Bear-Buddy's nose LED on `IO3`.
 
 ![2.5.1 - LED_Location](assets/2.5.1%20-%20LED_Location.png)
 
@@ -217,7 +220,10 @@ while True:
 - `Direction.OUTPUT` - Set the MCU pin as output
 - `led.value = True/False` - Control the voltage on the pin, `True` is `HIGH` or 3.3V & `False` is `LOW` or 0V
 
-Hit `F5` or the green Run button to write the script to Bear-Buddy. If everything works, the LED on **IO3** should blink every half-second!
+Hit `F5` or the green Run button to run the script on Bear-Buddy. If everything works, the LED on **IO3** should blink every half-second!
+
+> 💡 Note:
+> **F5 / Run** runs the code in the REPL, but doesn't save it to the board. To keep a program on Bear-Buddy so it runs every time it powers up, save it as **`code.py`**: **File > Save as... > CircuitPython device**, name it `code.py`, and replace the existing one.
 
 > 💡 Note:
 > If your LED turns on when you expect it off (and vice-versa), it is wired **active-low**. Just swap the `True`/`False` values.
@@ -376,7 +382,7 @@ Bear-Buddy has two tactile push-buttons. In this activity, each button toggles t
 Both buttons are **active-low**: they read `True` (HIGH) when idle and `False` (LOW) when pressed, so we enable the internal **pull-up** resistors.
 
 > 💡 Note:
-> **Button A *is* the SuperMini's onboard BOOT button** (both are `IO9`, see §1.4 & §2.8). So whatever you wire up for Button A here, the little BOOT button on the brain board does the exact same thing.
+> **Button A *is* the SuperMini's onboard BOOT button** (both are `IO9`, see §1.4). So whatever you wire up for Button A here, the little BOOT button on the brain board does the exact same thing. Pressing it *during power-up / reset* puts the board into flashing mode; pressing it while your program is running is perfectly safe.
 
 🔧 Insert the following code:
 
@@ -428,9 +434,6 @@ while True:
 - `pull = Pull.UP` - Enables the internal pull-up, making input **idle = HIGH**, **pressed = LOW**.
 - **Edge detection** (`last_state` vs `current_state`) - Detects a *new* press rather than firing repeatedly while held.
 - `led.value = not led.value` - Flips the LED each valid press.
-
-> 💡 Note:
-> **Button A doubles as the BOOT pin.** Pressing it *during power-up / reset* puts the board into flashing mode (that's how we installed CircuitPython). Pressing it while your program is already running is perfectly safe and just acts as a normal button.
 
 ### Chapter 4:
 
@@ -570,7 +573,7 @@ Same passive buzzer as before:
 import board
 import adafruit_rtttl
 
-# A few classic, traditional Christmas tunes as RTTTL strings
+# A few classic tunes as RTTTL strings
 TWINKLE   = "Twinkle:d=4,o=5,b=100:c,c,g,g,a,a,2g,f,f,e,e,d,d,2c"
 ODE_TO_JOY = "OdeToJoy:d=4,o=5,b=120:e,e,f,g,g,f,e,d,c,c,d,e,8e.,8d,2d"
 JINGLE    = "Jingle:d=8,o=5,b=120:e,e,4e,e,e,4e,e,g,c,d,2e"
@@ -610,7 +613,7 @@ btnB.direction = digitalio.Direction.INPUT
 btnB.pull = digitalio.Pull.UP
 
 song = "Tetris:d=4,o=5,b=200:e6,8b,8c6,8d6,16e6,16d6,8c6,8b,a,8a,8c6,e6,8d6,8c6,b,8b,8c6,d6,e6,c6,a,2a,8p,d6,8f6,a6,8g6,8f6,e6,8e6,8c6,e6,8d6,8c6,b,8b,8c6,d6,e6,c6,a,a"
-song2 = "MissionImpossible:o=5,d=16,b=100,b=100:32d,32d#,32d,32d#,32d,32d#,32d,32d#,32d,32d,32d#,32e,32f,32f#,32g,g,8p,g,8p,a#,p,c6,p,g,8p,g,8p,f,p,f#,p,g,8p,g,8p,a#,p,c6,p,g,8p,g,8p,f,p,f#,p,a#,g,2d,32p,a#,g,2c#,32p,a#,g,2c,p,a#4,c"
+song2 = "MissionImpossible:o=5,d=16,b=100:32d,32d#,32d,32d#,32d,32d#,32d,32d#,32d,32d,32d#,32e,32f,32f#,32g,g,8p,g,8p,a#,p,c6,p,g,8p,g,8p,f,p,f#,p,g,8p,g,8p,a#,p,c6,p,g,8p,g,8p,f,p,f#,p,a#,g,2d,32p,a#,g,2c#,32p,a#,g,2c,p,a#4,c"
 
 
 print("Press A or B to play a tune")
@@ -624,9 +627,9 @@ while True:
 ```
 
 > 💡 Note:
-> Instead of using the Adafruit's RTTTL library which doesn't support "multi-threading", we have created a Non-blocking RTTTL parser which parses the tune once, then plays **one note per loop pass** using `time.monotonic()`. It will plays & sound identical to `adafruit_rtttl` library above - just without freezing everything.
+> Instead of using the Adafruit's RTTTL library which doesn't support "multi-threading", we have created a Non-blocking RTTTL parser which parses the tune once, then plays **one note per loop pass** using `time.monotonic()`. It plays and sounds identical to the `adafruit_rtttl` library above - just without freezing everything.
 >
-> Look in the `adafruit-circuitpython-bundle-10.x-mpy-20261003_BearBuddy` for the `\example` folder for the `BackgroundRTTTL.py` script file.
+> Look in the `adafruit-circuitpython-bundle-11.x-mpy-20261003_BearBuddy` for the `\example` folder for the `BackgroundRTTTL.py` script file.
 >
 > The `time.sleep(0.02)` at the end of the script just paces the loop - it's short enough that note boundaries stay accurate to ~20ms (inaudible), while the LEDs animate smoothly. Replace the LED block with button reads, IR polling, a clock tick... anything. That's the whole trick.
 
@@ -642,7 +645,7 @@ while True:
 
 ##### 🌈 How NeoPixels Work
 
-Each NeoPixels (WS2812-type LEDs) are an **intelligent RGB LEDs** that daisy-chain. Each LED reads the first color off the incoming data stream, keeps it, and passes the rest down the chain to the next pixel. In CircuitPython the `neopixel` library handles all the tricky timing for us.
+NeoPixels (WS2812-type LEDs) are **intelligent RGB LEDs** that daisy-chain. Each LED reads the first color off the incoming data stream, keeps it, and passes the rest down the chain to the next pixel. In CircuitPython the `neopixel` library handles all the tricky timing for us.
 
 ![5.1.1 - NeoPixel_die](assets/5.1.1%20-%20NeoPixel_die.png)
 
@@ -688,7 +691,7 @@ while True:
 - `auto_write=True` - Changes show immediately.
 
 > ⚠️ Note:
-> Start with a low `brightness` (0.2–0.3). Running all 25 pixels bright white can pull more current than USB comfortably supplies.
+> Start with a low `brightness` (0.2-0.3). Running all 25 pixels bright white can pull more current than USB comfortably supplies.
 
 #### 5.3: Addressing Individual Pixels - The Serpentine Layout
 
@@ -776,12 +779,12 @@ Mapping x/y by hand is fine for a dot, but for **text and shapes** it gets tedio
 
 Using **§2.4**, upload these into `/lib/` (in addition to `neopixel.mpy` and `adafruit_pixelbuf.mpy`):
 
-- `adafruit_led_animation`
+- `adafruit_led_animation` (a **folder**: upload the whole folder)
 - `adafruit_pixel_framebuf.mpy`
 - `adafruit_framebuf.mpy`
 
 We will also need a suitable font file  for our 5x5 LED matrix, we have provided one for you here:
-download [`font5x5.bin - https://www.tomatocube.com/file_dir/misc_files/font5x5.bin`](https://www.tomatocube.com/file_dir/misc_files/font5x5.bin) 
+download [`font5x5.bin - https://www.tomatocube.com/file_dir/misc_files/font5x5.bin`](https://www.tomatocube.com/file_dir/misc_files/font5x5.bin)
 and upload `font5x5.bin` into the `/` (Not `/lib`)
 
 * `font5x5.bin`
@@ -974,7 +977,7 @@ We will hang **two** devices on this one bus: a **1602 character LCD** and a **D
 
 ##### 7.1.2: The 1602 Character LCD
 
-A i2C 1602 segmented character LCD shows **16 characters across, 2 rows**, perfect for menus, sensor values, and messages. The kit's LCD uses an I²C connectivity so it needs only one grove or qwiic cable which could delivers both I²C signals & power in one shot.
+An I²C 1602 character LCD shows **16 characters across, 2 rows**, perfect for menus, sensor values, and messages. The kit's LCD uses I²C, so it needs only one Grove or Qwiic cable, which delivers both the I²C signals and power in one shot.
 
 ![7.1.1 - LCD_1602](assets/7.1.1%20-%20LCD_1602.png)
 
@@ -1002,6 +1005,9 @@ Using **§2.4**, upload into `/lib/`:
 > 💡 Note:
 > In CircuitPython, `busio.I2C()` takes the **clock first, then data**: `busio.I2C(board.IO6, board.IO5)`.
 
+> ⚠️ Note:
+> If `busio.I2C()` stops with `RuntimeError: No pull up found on SDA or SCL`, CircuitPython can't see the bus. Check that the Grove cable is pushed in firmly at both ends and that the module is connected.
+
 #### 7.2: Finding Devices & "Hello World" on the LCD
 
 First, scan the bus so we know each device's address. I²C 1602 backpacks are usually `0x27` or `0x3F`.
@@ -1023,7 +1029,7 @@ print("I2C devices found:", [hex(addr) for addr in i2c.scan()])
 i2c.unlock()
 
 # --- Create the LCD (adjust address if the scan shows 0x3F) ---
-pcf = adafruit_pcf8574.PCF8574(i2c, address=0x27) 
+pcf = adafruit_pcf8574.PCF8574(i2c, address=0x27)
 
 rs = pcf.get_pin(0)
 rw = pcf.get_pin(1)
@@ -1051,14 +1057,15 @@ lcd.message = "Hello Bear-Buddy\nCircuitPython!"
 ##### 🧪 Key Concepts
 
 - `i2c.scan()` - Lists the addresses of every device on the bus (use it to confirm `0x27` vs `0x3F`).
-- `I2cLcd(i2c, addr, rows, cols)` - Creates the LCD object.
-- `lcd.putstr("...")` - Prints text at the cursor.
-- `lcd.move_to(col, row)` - Moves the cursor (columns 0–15, rows 0–1).
+- `adafruit_pcf8574.PCF8574(i2c, address=0x27)` - Talks to the LCD's I²C backpack chip.
+- `characterlcd.Character_LCD_Mono(...)` - Creates the LCD object, 16 columns x 2 lines.
+- `lcd.message = "..."` - Prints text (`\n` starts the second line).
+- `lcd.cursor_position(col, row)` - Moves the cursor (columns 0-15, rows 0-1).
 - `lcd.clear()` - Wipes the screen.
 
 #### 7.3: What Students Can Try Next
 
-- **Change the message:** `lcd.clear(); lcd.putstr("New text")`
+- **Change the message:** `lcd.clear()` then `lcd.message = "New text"`
 - **Show a live counter** that ticks up every second.
 - **Mix in a button:** display which button was last pressed.
 
@@ -1068,7 +1075,7 @@ lcd.message = "Hello Bear-Buddy\nCircuitPython!"
 
 Many projects need **accurate timekeeping**, for clocks, logging, alarms, and timed automation. The ESP32-C3 does not keep good time on its own, and it forgets the time entirely when power is removed.
 
-The **DS1307** RTC module which fit snugly behind the segmented 1602 Character LCD solves this. It keeps ticking on a small **backup battery (CR2032)** even when Bear-Buddy is switched off, and it communicates over the **same shared I²C bus** we just used for the LCD.
+The **DS1307** RTC module, which fits snugly behind the 1602 Character LCD, solves this. It keeps ticking on a small **backup battery (CR2032)** even when Bear-Buddy is switched off, and it communicates over the **same shared I²C bus** we just used for the LCD.
 
 ![8.1.1 - DS1307_Module](assets/8.1.1%20-%20DS1307_Module.png)
 
@@ -1134,7 +1141,7 @@ i2c = busio.I2C(board.IO6, board.IO5)
 
 rtc = adafruit_ds1307.DS1307(i2c)
 # --- Create the LCD (adjust address if the scan shows 0x3F) ---
-pcf = adafruit_pcf8574.PCF8574(i2c, address=0x27) 
+pcf = adafruit_pcf8574.PCF8574(i2c, address=0x27)
 
 rs = pcf.get_pin(0)
 rw = pcf.get_pin(1)
@@ -1156,6 +1163,7 @@ lcd = characterlcd.Character_LCD_Mono(
 
 lcd.backlight = True
 lcd.message = "  Bear-Buddy"
+time.sleep(2)              # show the splash screen for 2 seconds
 lcd.clear()
 
 while True:

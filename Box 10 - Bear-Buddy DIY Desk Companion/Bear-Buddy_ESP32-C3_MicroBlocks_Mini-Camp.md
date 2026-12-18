@@ -2,7 +2,7 @@
 
 
 
-Last Updated: 7th Nov 2026
+Last Updated: 17th Dec 2026
 
 
 ### Chapter 1:
@@ -64,7 +64,7 @@ Everything on Bear-Buddy is already wired to a fixed predefined pin on the ESP32
 > 💡 Note:
 > Keep this table handy. Whenever a chapter says "pin 7", it is talking about one of the pins above.
 
-#### 1.4: Meet the ESP32-C3 Supermini board
+#### 1.4: Meet the ESP32-C3 SuperMini board
 
 Bear-Buddy's "brain" is a tiny off-the-shelf **ESP32-C3 SuperMini** development board, soldered onto the bear PCB through its pin headers. Smaller than a postage stamp, it still packs a surprising amount:
 
@@ -243,7 +243,7 @@ when started
 Just like `print()` in Python, `say` is an indispensable debugging tool: it gives real-time feedback over USB with no extra hardware, letting you check input states, counters and program flow.
 
 > 💡 Note:
-> You can also click any **reporter** (rounded) block on its own, e.g. `read digital pin (4)`, and MicroBlocks shows its current value right there. Try it with the buttons in Chapter 3!
+> You can also click any **reporter** (rounded) block on its own, e.g. `read digital pin (4) pull (up)`, and MicroBlocks shows its current value right there. Try it with the buttons in Chapter 3!
 
 #### 2.7: Analog Output - LED Fading
 
@@ -300,7 +300,7 @@ when started
       set pin (3) to (brightness)
       wait (10) millisecs
     for (brightness) in (range (0) to (1023) by (16))
-      set pin (3) to (1023 - brightness)
+      set pin (3) to ((1023) − (brightness))     -- count down: 1023 ... 0
       wait (50) millisecs
 ```
 
@@ -314,7 +314,7 @@ when started
 
 
 
-#### 2.8: 💡 The ESP32-C3 Supermini Onboard LED - Your Free Second Debug LED
+#### 2.8: 💡 The ESP32-C3 SuperMini Onboard LED - Your Free Second Debug LED
 
 The SuperMini also carries its own small **LED on `IO8`**, which is *separate* from Bear-Buddy's Simple LED on `IO3`. That means you actually have **two** LEDs to play with: the big one on the bear's body (`IO3`) and this tiny one on the brain board (`IO8`). The onboard one makes an excellent **second debugging indicator**, e.g. blink `IO8` to signal "this script just ran" while `IO3` shows something else.
 
@@ -360,7 +360,7 @@ Bear-Buddy has two tactile push-buttons. In this activity, each button does some
 On the TomatoCube build, the **Input** category's `button A` and `button B` blocks already know which pins the buttons are on, and that they are **active-low**. They simply report `true` while the button is pressed.
 
 > 💡 Note:
-> **Button A *is* the SuperMini's onboard BOOT button** (both are `IO9`, see §1.4). So whatever you build for Button A here, the little BOOT button on the brain board does the exact same thing.
+> **Button A *is* the SuperMini's onboard BOOT button** (both are `IO9`, see §1.4). So whatever you build for Button A here, the little BOOT button on the brain board does the exact same thing. Pressing it *during power-up / reset* puts the board into flashing mode; pressing it while your program is running is perfectly safe.
 
 ##### 3.1.1: The Easy Way - Event Hat Blocks
 
@@ -406,12 +406,9 @@ Because the button is **active-low**, the pin reads `true` (HIGH) when idle and 
 
 - `when <button A> pressed` - Hat block: runs its script **once per press** (it waits for a fresh press, so you don't need to handle "edges" yourself).
 - `button A` / `button B` - Reporter: `true` while the button is held.
-- `read digital pin (4)` - Reads a pin directly, `true` = HIGH, `false` = LOW.
+- `read digital pin (4) pull (up)` - Reads a pin directly, `true` = HIGH, `false` = LOW. `pull (up)` turns on the pin's internal pull-up resistor, so the pin reads HIGH while the button is not pressed.
 - `not < >` - Flips true to false and vice versa.
 - `when < >` (in **Control**) - A general hat block: runs whenever *any* condition becomes true.
-
-> 💡 Note:
-> **Button A doubles as the BOOT pin.** Pressing it *during power-up / reset* puts the board into flashing mode. Pressing it while your program is already running is perfectly safe and just acts as a normal button.
 
 ### Chapter 4:
 
@@ -615,7 +612,7 @@ The TomatoCube MicroBlocks build gives you **two** ways to drive the matrix, and
 
 ##### 📦 Add the NeoPixel Library from the cloud
 
-Using **§2.4**, add the **NeoPixel Serpentine** library from the cloud. (Remember to Choose **Cloud** and install the library from the following Github link): [NeoPixel Serpentine - https://raw.githubusercontent.com/TomatoCube18/Docs/refs/heads/main/Box%2010%20-%20Bear-Buddy%20DIY%20Desk%20Companion/assets/microblocks_ubp/NeoPixelTomatoCube.ubl](https://raw.githubusercontent.com/TomatoCube18/Docs/refs/heads/main/Box%2010%20-%20Bear-Buddy%20DIY%20Desk%20Companion/assets/microblocks_ubp/NeoPixelTomatoCube.ubl)
+Using **§2.4**, add the **NeoPixel Serpentine** library from the cloud: in the library browser choose **Cloud**, then paste in this GitHub link: [NeoPixel Serpentine - https://raw.githubusercontent.com/TomatoCube18/Docs/refs/heads/main/Box%2010%20-%20Bear-Buddy%20DIY%20Desk%20Companion/assets/microblocks_ubp/NeoPixelTomatoCube.ubl](https://raw.githubusercontent.com/TomatoCube18/Docs/refs/heads/main/Box%2010%20-%20Bear-Buddy%20DIY%20Desk%20Companion/assets/microblocks_ubp/NeoPixelTomatoCube.ubl)
 
 ![5.2.1 - MB_NeoPixel_Library](assets/5.2.1%20-%20MB_NeoPixel_Library.png)
 
@@ -713,7 +710,7 @@ when started
 Patterns used in the screenshot (`#` = lit):
 
 ```text
- SMILE       BIG HEART    SMALL HEART
+ HAPPY       HEART        SMALL HEART
  . . . . .   . # . # .    . . . . .
  . # . # .   # # # # #    . # . # .
  . . . . .   # # # # #    . # # # .
@@ -743,10 +740,10 @@ The LED Display library can also **scroll text** across the matrix, letter by le
 when started
   forever
     scroll text [Hello,BearBuddy!]
-		wait (100) millisecs
+    wait (100) millisecs
 ```
 
-That's it - one block! 🎉
+That's it - one block does all the work! 🎉
 
 ##### 🧪 Key Blocks
 
@@ -755,7 +752,7 @@ That's it - one block! 🎉
 - `display character [ ]` - Shows a single letter or digit, without scrolling.
 
 > 💡 Note:
-> Try `scroll text` with a **number** or a **variable** dropped into the slot, you will quickly realize the cost & limitation of running a MicroBlocks VM on a ESP32-C3 processor, an occasional flashing of the NeoPixel Pixel which will not be seen when we develop the same example in circuitPython or C/C++. But, as with many open-source software, future relase of the firmware might bring with it optimization, so hopefully this will go away in future releases.
+> Try `scroll text` with a **number** or a **variable** dropped into the slot. You may notice an occasional **flicker** on the matrix while text scrolls. That's a current limitation of the MicroBlocks VM on the ESP32-C3; the same example in CircuitPython or C/C++ doesn't flicker. As with much open-source software, future firmware releases may well fix it.
 
 ### Chapter 6:
 
@@ -817,7 +814,7 @@ when started
   attach (25) LED NeoPixel strip to pin (7)
   clear NeoPixels
   set (led on) to <false>
-  et digital pin (3) to (led on)
+  set digital pin (3) to (led on)
   forever
     set (code) to (receive IR code)
     if <(code) = (64)>                     -- POWER (replace with your code!)
@@ -870,7 +867,7 @@ In MicroBlocks, I²C addresses are typed as **decimal** numbers:
 
 | Device              | Address (hex) | Address (decimal, for MicroBlocks) |
 | ------------------- | ------------- | ---------------------------------- |
-| 1602 LCD (backpack) | `0x27`        | `39`                               |
+| 1602 LCD (backpack) | `0x27` (or `0x3F`) | `39` (or `63`)                |
 | DS1307 RTC          | `0x68`        | `104`                              |
 
 #### 7.2: Finding Devices & "Hello World" on the LCD
@@ -886,7 +883,7 @@ when started
   say (i2c get device (39) register (0))
 ```
 
-Click it: a value of `0` or more means the LCD answered at `39` (0x27). A negative number means "nobody home", so try `63` (0x3F) instead, if a value of `0` is returned then... 😱.
+Click it: a value of `0` or more means the LCD answered at `39` (0x27). A negative number means "nobody home", so try `63` (0x3F) instead. If both give a negative number... 😱 check that the Grove cable is pushed in firmly at both ends.
 
 ##### 📦 Add the LCD Library
 
@@ -910,7 +907,7 @@ when started
 ##### 🧪 Key Blocks
 
 - `i2c get device ( ) register ( )` - Read one byte from an I²C device (also a quick "is it there?" test).
--  write [ ] on LCD Line ( )` - Prints text at a specific row (1 or 2).
+- `write [ ] on LCD Line ( )` - Prints text on a line (1 or 2).
 - `clear LCD` - Wipes the screen.
 
 #### 7.3: What Students Can Try Next
@@ -934,21 +931,7 @@ The **DS1307** RTC module which fits snugly behind the 1602 Character LCD solves
 
 ##### 🧠 Talking to the DS1307
 
-Luckily for us. the existing Real Time Clock library that comes with microblocks supports the DS1307, we will use the library to communicate with the DS1307 over the **I²C** communication bus, shared with the LCD display.
-
-The clock keeps the time in **registers** (numbered memory slots) at address `104` (0x68):
-
-| Register | Holds | Notes |
-| -------- | ----- | ----- |
-| `0` | Seconds | Top bit is the "clock halt" flag - keep it 0 |
-| `1` | Minutes | |
-| `2` | Hours | 24-hour mode |
-| `3` | Day of week | 1 to 7 |
-| `4` | Date | 1 to 31 |
-| `5` | Month | 1 to 12 |
-| `6` | Year | 0 to 99 (i.e. 2000 to 2099) |
-
-
+Luckily for us, the **Real Time Clock** library that comes with MicroBlocks supports the DS1307. We will use it to talk to the DS1307 over the **I²C** bus, shared with the LCD.
 
 ##### 📦 Add the Real Time Clock Library
 
@@ -956,10 +939,8 @@ Using **§2.4**, add the **Real Time Clock** library (in the *Others* folder).
 
 ![8.1.1 - MB_RTC_Library](assets/8.1.1%20-%20MB_RTC_Library.png)
 
-
-##### 🔢 BCD - Binary Coded Decimal
-
-The DS1307 stores numbers in **BCD**: each decimal digit gets its own 4 bits. So the number **45** is stored as `0100 0101` - a `4` in the top half and a `5` in the bottom half. We need two small custom blocks to convert back and forth (make them in **My Blocks**, see §5.3). The `>>`, `<<` and `&` blocks are in **Operators** (click the arrow on the `mod`/math blocks to find the bitwise ones):
+> 💡 Note:
+> Curious what the library does behind the scenes? **§10.2** talks to the DS1307 directly with raw I²C blocks, and shows how the chip stores the time in **BCD**.
 
 #### 8.2: Setting & Reading the Time
 
@@ -967,22 +948,20 @@ The DS1307 stores numbers in **BCD**: each decimal digit gets its own 4 bits. So
 
 ![8.2.1 - MB_RTC_SetTime](assets/8.2.1%20-%20MB_RTC_SetTime.png)
 
-Change the numbers to the current date and time, then **click this script once**:
+Change the numbers to the current date and time, then **press Button B once**:
 
 ```text
 when started
   Init Clock (DS1307)
+
 when <button B> pressed
-  set year (2026) month (11) day (2)			-- year (20)26, month, date
-  set day of week (1)    									-- day of week
-  set hours (5) minutes (0) seconds (0)   -- hours (24h)
+  set year (2026) month (11) day (2)      -- year, month, date
+  set day of week (1)                     -- day of week
+  set hours (5) minutes (0) seconds (0)   -- 24-hour time
   say [Clock Set!]
 ```
 
-We put it under `when <button B> pressed` so it doesn't run by accident when Bear-Buddy powers up. Press Button B once to set the time.
-
-> 💡 Note:
-> Writing the seconds register **last** also clears the "clock halt" flag, which starts a brand-new DS1307 ticking.
+We put it under `when <button B> pressed` so it doesn't run by accident every time Bear-Buddy powers up.
 
 ##### 🕐 Read the clock
 
@@ -992,7 +971,7 @@ We put it under `when <button B> pressed` so it doesn't run by accident when Bea
 
 ```text
 when started
-	Init Clock (DS1307)
+  Init Clock (DS1307)
   forever
     say (clock [time (H:M:S)])
     wait (1000) millisecs
@@ -1002,8 +981,8 @@ when started
 
 #### 8.3: A Real Clock - Time on the LCD
 
-Finally, let's put the whole chapter together: read the RTC and show a live clock on the 1602 LCD. 
-It will display "Bear-Clock: 2026" on LCD `row 1` and "(02/11) 05:17" on LCD `row 2`.
+Finally, let's put the whole chapter together: read the RTC and show a live clock on the 1602 LCD.
+It shows `Bear-Clock: 2026` on LCD line 1 and something like `(2/11) 05:17:32` on LCD line 2.
 
 ![8.3.1 - MB_LCD_Clock](assets/8.3.1%20-%20MB_LCD_Clock.png)
 
@@ -1011,10 +990,10 @@ It will display "Bear-Clock: 2026" on LCD `row 1` and "(02/11) 05:17" on LCD `ro
 
 ```text
 when started
-	Init Clock (DS1307)
-  write [join [Bear-Clock: ] (clock [year]) ] on LCD Line (1)
+  Init Clock (DS1307)
+  write (join [Bear-Clock: ] (clock [year])) on LCD Line (1)
   forever
-    write [join [(] (clock [day]) [/] (clock [month]) [)] [ ] (clock [time (H:M:S)]) ] on LCD Line (2)
+    write (join [(] (clock [day]) [/] (clock [month]) [) ] (clock [time (H:M:S)])) on LCD Line (2)
     wait (500) millisecs
 ```
 
@@ -1166,12 +1145,12 @@ when started
 | Pause | `wait ( ) millisecs` | Control |
 | Turn a pin on/off | `set digital pin ( ) to < >` | Pins |
 | Dim an LED (PWM) | `set pin ( ) to (0-1023)` | Pins |
-| Read a pin | `read digital pin ( )` | Pins |
+| Read a pin | `read digital pin ( ) pull ( )` | Pins |
 | React to a button | `when <button A> pressed` | Input / Control |
 | Show a value in the IDE | `say [ ]` / `graph ( )` | Output |
 | Play a tone | `play note [ ] octave ( ) for ( ) ms` | Tone library |
 | Play a tune | `play ringtone [ ]` | Ringtone library |
-| Light NeoPixels | `set all NeoPixels color ( )` | NeoPixel library |
+| Light NeoPixels | `set all NeoPixels color ( )` | NeoPixel Serpentine library |
 | Draw on the matrix | `display [grid]` / `plot x y` | LED Display library |
 | Scroll text | `scroll text [ ]` | LED Display library |
 | Read the IR remote | `receive IR code` | IR Remote library |
