@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 820 560" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;">
+    <g transform="matrix(1,0,0,1,410,40)">
+        <text x="-257.893px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:26px;fill:rgb(43,43,50);">Bear-Buddy - ESP32-C3 Peripheral Pinout</text>
+    </g>
+    <circle cx="320" cy="168" r="54" style="fill:rgb(43,43,50);"/>
+    <circle cx="500" cy="168" r="54" style="fill:rgb(43,43,50);"/>
+    <circle cx="410" cy="293" r="150" style="fill:rgb(43,43,50);"/>
+    <path d="M502,269L502,317C502,322.519 497.519,327 492,327L328,327C322.481,327 318,322.519 318,317L318,269C318,263.481 322.481,259 328,259L492,259C497.519,259 502,263.481 502,269Z" style="fill:rgb(17,17,22);stroke:rgb(58,58,68);stroke-width:2px;"/>
+    <g transform="matrix(1,0,0,1,410,289)">
+        <text x="-51.971px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:22px;fill:white;">ESP32-C3</text>
+    </g>
+    <g transform="matrix(1,0,0,1,410,315)">
+        <text x="-37.112px" y="0px" style="font-family:'Consolas', monospace;font-size:15px;fill:rgb(183,183,194);">SuperMini</text>
+    </g>
+    <path d="M270,118L300,188" style="fill:none;fill-rule:nonzero;stroke:rgb(224,151,47);stroke-width:2.5px;"/>
+    <circle cx="300" cy="188" r="5" style="fill:rgb(224,151,47);"/>
+    <path d="M270,98L270,138C270,144.623 264.623,150 258,150L20,150C13.377,150 8,144.623 8,138L8,98C8,91.377 13.377,86 20,86L258,86C264.623,86 270,91.377 270,98Z" style="fill:white;stroke:rgb(217,210,196);stroke-width:2px;"/>
+    <circle cx="34" cy="118" r="9" style="fill:rgb(224,151,47);"/>
+    <g transform="matrix(1,0,0,1,56,126)">
+        <text x="0px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:20px;fill:rgb(43,43,50);">NeoPixel LED</text>
+    </g>
+    <path d="M258,110L258,126C258,130.415 254.415,134 250,134L200,134C195.585,134 192,130.415 192,126L192,110C192,105.585 195.585,102 200,102L250,102C254.415,102 258,105.585 258,110Z" style="fill:rgb(31,31,38);"/>
+    <g transform="matrix(1,0,0,1,225,124)">
+        <g transform="matrix(18,0,0,18,19.793,0)">
+        </g>
+        <text x="-19.793px" y="0px" style="font-family:'Consolas', monospace;font-size:18px;fill:white;">GP16</text>
+    </g>
+    <path d="M270,228L262,262" style="fill:none;fill-rule:nonzero;stroke:rgb(63,140,255);stroke-width:2.5px;"/>
+    <circle cx="262" cy="262" r="5" style="fill:rgb(63,140,255);"/>
+    <path d="M270,208L270,248C270,254.623 264.623,260 258,260L20,260C13.377,260 8,254.623 8,248L8,208C8,201.377 13.377,196 20,196L258,196C264.623,196 270,201.377 270,208Z" style="fill:white;stroke:rgb(217,210,196);stroke-width:2px;"/>
+    <circle cx="34" cy="228" r="9" style="fill:rgb(63,140,255);"/>
+    <g transform="matrix(1,0,0,1,56,236)">
+        <text x="0px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:21px;fill:rgb(43,43,50);">Button <tspan x="72.7px " y="0px ">A</tspan></text>
+    </g>
+    <path d="M258,220L258,236C258,240.415 254.415,244 250,244L200,244C195.585,244 192,240.415 192,236L192,220C192,215.585 195.585,212 200,212L250,212C254.415,212 258,215.585 258,220Z" style="fill:rgb(31,31,38);"/>
+    <g transform="matrix(1,0,0,1,225,234)">
+        <g transform="matrix(18,0,0,18,19.793,0)">
+        </g>
+        <text x="-19.793px" y="0px" style="font-family:'Consolas', monospace;font-size:18px;fill:white;">GP28</text>
+    </g>
+    <path d="M270,338L262,330" style="fill:none;fill-rule:nonzero;stroke:rgb(63,140,255);stroke-width:2.5px;"/>
+    <circle cx="262" cy="330" r="5" style="fill:rgb(63,140,255);"/>
+    <path d="M270,318L270,358C270,364.623 264.623,370 258,370L20,370C13.377,370 8,364.623 8,358L8,318C8,311.377 13.377,306 20,306L258,306C264.623,306 270,311.377 270,318Z" style="fill:white;stroke:rgb(217,210,196);stroke-width:2px;"/>
+    <circle cx="34" cy="338" r="9" style="fill:rgb(63,140,255);"/>
+    <g transform="matrix(1,0,0,1,56,346)">
+        <text x="0px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:21px;fill:rgb(43,43,50);">Button B</text>
+    </g>
+    <path d="M258,330L258,346C258,350.415 254.415,354 250,354L200,354C195.585,354 192,350.415 192,346L192,330C192,325.585 195.585,322 200,322L250,322C254.415,322 258,325.585 258,330Z" style="fill:rgb(31,31,38);"/>
+    <g transform="matrix(1,0,0,1,225,344)">
+        <g transform="matrix(18,0,0,18,14.8447,0)">
+        </g>
+        <text x="-14.845px" y="0px" style="font-family:'Consolas', monospace;font-size:18px;fill:white;">GP8</text>
+    </g>
+    <path d="M270,448L300,398" style="fill:none;fill-rule:nonzero;stroke:rgb(155,108,255);stroke-width:2.5px;"/>
+    <circle cx="300" cy="398" r="5" style="fill:rgb(155,108,255);"/>
+    <path d="M270,428L270,468C270,474.623 264.623,480 258,480L20,480C13.377,480 8,474.623 8,468L8,428C8,421.377 13.377,416 20,416L258,416C264.623,416 270,421.377 270,428Z" style="fill:white;stroke:rgb(217,210,196);stroke-width:2px;"/>
+    <circle cx="34" cy="448" r="9" style="fill:rgb(155,108,255);"/>
+    <g transform="matrix(1,0,0,1,56,456)">
+        <text x="0px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:21px;fill:rgb(43,43,50);">Buzzer</text>
+    </g>
+    <path d="M258,440L258,456C258,460.415 254.415,464 250,464L200,464C195.585,464 192,460.415 192,456L192,440C192,435.585 195.585,432 200,432L250,432C254.415,432 258,435.585 258,440Z" style="fill:rgb(31,31,38);"/>
+    <g transform="matrix(1,0,0,1,225,454)">
+        <g transform="matrix(18,0,0,18,14.8447,0)">
+        </g>
+        <text x="-14.845px" y="0px" style="font-family:'Consolas', monospace;font-size:18px;fill:white;">GP3</text>
+    </g>
+    <path d="M550,118L520,188" style="fill:none;fill-rule:nonzero;stroke:rgb(47,182,115);stroke-width:2.5px;"/>
+    <circle cx="520" cy="188" r="5" style="fill:rgb(47,182,115);"/>
+    <path d="M812,98L812,138C812,144.623 806.623,150 800,150L562,150C555.377,150 550,144.623 550,138L550,98C550,91.377 555.377,86 562,86L800,86C806.623,86 812,91.377 812,98Z" style="fill:white;stroke:rgb(217,210,196);stroke-width:2px;"/>
+    <circle cx="576" cy="118" r="9" style="fill:rgb(47,182,115);"/>
+    <g transform="matrix(1,0,0,1,598,126)">
+        <text x="0px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:21px;fill:rgb(43,43,50);">NeoPixel 5x5</text>
+    </g>
+    <path d="M800,110L800,126C800,130.415 796.415,134 792,134L742,134C737.585,134 734,130.415 734,126L734,110C734,105.585 737.585,102 742,102L792,102C796.415,102 800,105.585 800,110Z" style="fill:rgb(31,31,38);"/>
+    <g transform="matrix(1,0,0,1,767,124)">
+        <g transform="matrix(18,0,0,18,14.8447,0)">
+        </g>
+        <text x="-14.845px" y="0px" style="font-family:'Consolas', monospace;font-size:18px;fill:white;">GP6</text>
+    </g>
+    <path d="M550,228L558,262" style="fill:none;fill-rule:nonzero;stroke:rgb(216,76,47);stroke-width:2.5px;"/>
+    <circle cx="558" cy="262" r="5" style="fill:rgb(216,76,47);"/>
+    <path d="M812,208L812,248C812,254.623 806.623,260 800,260L562,260C555.377,260 550,254.623 550,248L550,208C550,201.377 555.377,196 562,196L800,196C806.623,196 812,201.377 812,208Z" style="fill:white;stroke:rgb(217,210,196);stroke-width:2px;"/>
+    <circle cx="576" cy="228" r="9" style="fill:rgb(216,76,47);"/>
+    <g transform="matrix(1,0,0,1,598,236)">
+        <text x="0px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:21px;fill:rgb(43,43,50);">IR Receiver</text>
+    </g>
+    <path d="M800,220L800,236C800,240.415 796.415,244 792,244L742,244C737.585,244 734,240.415 734,236L734,220C734,215.585 737.585,212 742,212L792,212C796.415,212 800,215.585 800,220Z" style="fill:rgb(31,31,38);"/>
+    <g transform="matrix(1,0,0,1,767,234)">
+        <g transform="matrix(18,0,0,18,19.793,0)">
+        </g>
+        <text x="-19.793px" y="0px" style="font-family:'Consolas', monospace;font-size:18px;fill:white;">GP15</text>
+    </g>
+    <path d="M550,338L558,330" style="fill:none;fill-rule:nonzero;stroke:rgb(23,160,160);stroke-width:2.5px;"/>
+    <circle cx="558" cy="330" r="5" style="fill:rgb(23,160,160);"/>
+    <g transform="matrix(1,0,0,1.79995,0,-244.783)">
+        <path d="M812,312.667L812,363.333C812,367.013 806.623,370 800,370L562,370C555.377,370 550,367.013 550,363.333L550,312.667C550,308.987 555.377,306 562,306L800,306C806.623,306 812,308.987 812,312.667Z" style="fill:white;stroke:rgb(217,210,196);stroke-width:2px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,598.214,392.625)">
+        <text x="0px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:21px;fill:rgb(43,43,50);">I2C  SCL</text>
+    </g>
+    <g transform="matrix(1,0,0,1,0.213998,-63.3752)">
+        <path d="M800,440L800,456C800,460.415 796.415,464 792,464L742,464C737.585,464 734,460.415 734,456L734,440C734,435.585 737.585,432 742,432L792,432C796.415,432 800,435.585 800,440Z" style="fill:rgb(31,31,38);"/>
+    </g>
+    <g transform="matrix(1,0,0,1,767.214,390.625)">
+        <g transform="matrix(18,0,0,18,14.8447,0)">
+        </g>
+        <text x="-14.845px" y="0px" style="font-family:'Consolas', monospace;font-size:18px;fill:white;">GP5</text>
+    </g>
+    <circle cx="576" cy="338" r="9" style="fill:rgb(23,160,160);"/>
+    <g transform="matrix(1,0,0,1,598,346)">
+        <text x="0px" y="0px" style="font-family:'Helvetica-Bold', 'Helvetica';font-weight:700;font-size:21px;fill:rgb(43,43,50);">I2C  SDA</text>
+    </g>
+    <path d="M800,330L800,346C800,350.415 796.415,354 792,354L742,354C737.585,354 734,350.415 734,346L734,330C734,325.585 737.585,322 742,322L792,322C796.415,322 800,325.585 800,330Z" style="fill:rgb(31,31,38);"/>
+    <g transform="matrix(1,0,0,1,767,344)">
+        <g transform="matrix(18,0,0,18,14.8447,0)">
+        </g>
+        <text x="-14.845px" y="0px" style="font-family:'Consolas', monospace;font-size:18px;fill:white;">GP4</text>
+    </g>
+    <path d="M550,448L520,398" style="fill:none;fill-rule:nonzero;stroke:rgb(23,160,160);stroke-width:2.5px;"/>
+    <circle cx="520" cy="398" r="5" style="fill:rgb(23,160,160);"/>
+    <g transform="matrix(1,0,0,1,-14.2548,71.9607)">
+        <path d="M812,428L812,468C812,474.623 806.623,480 800,480L562,480C555.377,480 550,474.623 550,468L550,428C550,421.377 555.377,416 562,416L800,416C806.623,416 812,421.377 812,428Z" style="fill:white;stroke:rgb(217,210,196);stroke-width:2px;"/>
+    </g>
+    <circle cx="576" cy="448" r="9" style="fill:rgb(23,160,160);"/>
+    <g transform="matrix(1,0,0,1,410,540)">
+        <text x="-294.192px" y="0px" style="font-family:'Helvetica';font-size:15px;fill:rgb(106,106,116);">Button <tspan x="-247.478px -238.293px -234.126px " y="0px 0px 0px ">A (</tspan>IO9) is also the BOOT<tspan x="-81.848px -77.681px " y="0px 0px "> /</tspan> strapping pin.  I2C SDA=IO5, SCL=IO6 share one bus.</text>
+    </g>
+</svg>
