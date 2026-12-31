@@ -119,8 +119,8 @@ Two handy habits for the whole camp:
 - A **micro-USB** cable (a *data* cable, not charge-only)
 - (Optional) **3x AAA batteries**, to play without a cable
 - Thonny IDE (Download: https://thonny.org)
-- **CircuitPython 11 for PeeMo**, a `.uf2` file [`PeeMo_Files`](/PeeMo_Files/ReadMe.md)
-- The **PeeMo Starter Pack** bundled with your kit [`TomatoCube_PeeMo_StarterPack`](/assets/TomatoCube_PeeMo_StarterPack.zip), it contains a ready-made `settings.toml` and the picogame helper libraries for the `lib` folder
+- **CircuitPython 11 for PeeMo**, a `.uf2` file [`PeeMo_Files`](PeeMo_Files/ReadMe.md)
+- The **PeeMo Starter Pack** bundled with your kit [`TomatoCube_PeeMo_StarterPack`](assets/TomatoCube_PeeMo_StarterPack.zip), it contains a ready-made `settings.toml` and the picogame helper libraries for the `lib` folder
 - (Chapter 4 onwards) the official latest [CircuitPython Library Bundle](https://circuitpython.org/libraries), **Bundle for Version 11.x**
 - (Chapter 7, optional) a **Wii Nunchuk** and TomatoCube's **Ketchup Pack #09 - I²C 0.91" OLED + Wii Nunchuck** (comes with a Grove to Grove cable)
 - (Chapter 8) a **microSD card**, formatted as **FAT or FAT32**
