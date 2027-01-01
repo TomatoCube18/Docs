@@ -1,4 +1,4 @@
-## 🎮 PeeMo - Pico 2 W Pocket Console - CircuitPython Mini-Camp
+## 🎮 PeeMo - Pico 2 / 2W Pocket Console - CircuitPython Mini-Camp
 
 
 
@@ -8,7 +8,7 @@ Last Updated: 25th Dec 2026
 
 #### 1.1: Introduction to CircuitPython Programming
 
-In this mini-camp, we will learn **CircuitPython** using **PeeMo**, the **Pocket-Sized Pico 2 W Console**, a handheld powered by the **Raspberry Pi Pico 2 W** board! This is a hands-on heavy, easy to follow guided workshop for **Python** users who are curious about **physical computing** & how Python could be used to build their very own games. If you've used Python before, you're already ahead! Now it's time to make your code interact with the real world: **Buttons**, a **colour LCD screen**, **digital sound**, **Grove accessories & sensors** such as a real **Wii Nunchuk** controller or a mini **OLED** screen, an **SD card**, and finally a real **game engine**.
+In this mini-camp, we will learn **CircuitPython** using **PeeMo**, the **Pocket-Sized Pico 2 / 2W Console**, a handheld powered by the **Raspberry Pi Pico 2** family of board! This is a hands-on heavy, easy to follow guided workshop for **Python** users who are curious about **physical computing** & how Python could be used to build their very own games. If you've used Python before, you're already ahead! Now it's time to make your code interact with the real world: **Buttons**, a **colour LCD screen**, **digital sound**, **Grove accessories & sensors** such as a real **Wii Nunchuk** controller or a mini **OLED** screen, an **SD card**, and finally a real **game engine**.
 
 By the end of this guide, you'll be able to program **PeeMo** to read all ten user buttons, draw text and shapes on the screen, play melodies through the speaker, save a high score to an SD card, and build your first little game with **picogame**, the game engine built into CircuitPython.
 
@@ -40,9 +40,9 @@ When you plug PeeMo in, it shows up on your computer as a USB drive called **`CI
 
 #### 1.3: Meet PeeMo & Its Peripherals
 
-Everything on PeeMo is already wired to a fixed predefined pin on the Pico 2 W, so there is no breadboard wiring to get wrong, you just address the right pin in code. CircuitPython's **PeeMo board definition** also gives every pin a **friendly name**, so you never have to remember GPIO numbers. Here is the full pin map of the device:
+Everything on PeeMo is already wired to a fixed predefined pin on the Pico 2 / 2W, so there is no breadboard wiring to get wrong, you just address the right pin in code. CircuitPython's **PeeMo board definition** also gives every pin a **friendly name**, so you never have to remember GPIO numbers. Here is the full pin map of the device:
 
-| Peripheral                | Pico 2 W Pin(s)                          | Name in `board`                                   |
+| Peripheral                | Pico 2 / 2W Pin(s)                          | Name in `board`                                   |
 | ------------------------- | ---------------------------------------- | ------------------------------------------------- |
 | **LCD screen** (ST7789)   | `GP2` SCK, `GP3` MOSI, `GP1` CS, `GP7` DC, `GP6` RESET | `board.DISPLAY` (already set up for you)  |
 | **D-pad Up / Down**       | `GP17` / `GP18`                          | `board.BUTTON_UP` / `board.BUTTON_DOWN`           |
@@ -59,13 +59,13 @@ Everything on PeeMo is already wired to a fixed predefined pin on the Pico 2 W, 
 > 💡 Note:
 > Keep this table handy. Whenever a chapter says `board.BUTTON_A`, it is talking about one of the pins above. You can always use the raw name too (`board.GP28`), both point at the same pin.
 
-#### 1.4: Meet the Raspberry Pi Pico 2 W & PeeMo's Rear Side
+#### 1.4: Meet the Raspberry Pi Pico 2 / 2W & PeeMo's Rear Side
 
-PeeMo's "brain" is an off-the-shelf **Raspberry Pi Pico 2 W** development board. Small, cheap and seriously capable:
+PeeMo's "brain" is an off-the-shelf **Raspberry Pi Pico 2 / 2W** development board. Small, cheap and seriously capable:
 
 - An **RP2350** microcontroller with two **Arm Cortex-M33** cores running at **150 MHz**
 - **520 KB** of SRAM and **4 MB** of flash storage
-- **Wi-Fi** and **Bluetooth** radios on board (your gateway to multiplayer and IoT later!)
+- (Only on the **Pico 2W** board)**Wi-Fi** and **Bluetooth** radios on board (your gateway to multiplayer and IoT later!)
 - A **micro-USB** connector for power, flashing, the `CIRCUITPY` drive and the serial console
 
 Every PeeMo peripheral is wired to a fixed pin (see §1.3), but it is worth knowing what's on PeeMo's **rear side**.
@@ -80,10 +80,10 @@ Turn PeeMo face down, with the micro-USB opening towards you, and you will find:
 | --- | --- | --- |
 | **(i)** | **Power switch** (ON / OFF) | Turns PeeMo on and off when it runs on **batteries**. |
 | **(ii)** | **Battery box** (3x AAA) | Holds three **AAA** batteries, so PeeMo can go anywhere without a cable. |
-| **(iii)** | **RESET button** (left spring button) | **Restarts PeeMo completely**, exactly like unplugging and replugging the USB cable, without touching the cable. The bare Pico 2 W has no reset button of its own, so PeeMo adds one for you. |
-| **(iv)** | **BOOTSEL button** (right spring button) | Presses the Pico 2 W's **BOOTSEL** button for you. Held while PeeMo starts, it puts the Pico into **firmware update mode**: it appears on your computer as a drive called **`RP2350`**, and you can drag a new firmware file onto it (that's how we install CircuitPython in §2.2). Once your program is running, it does nothing. |
-| **(v)** | **micro-USB** connector | The Pico 2 W's USB port: power, the `CIRCUITPY` drive and the serial console, all through one cable. |
-| **(vi)** | **Onboard LED** (on the Pico 2 W) | A small green LED inside PeeMo, right **next to the micro-USB connector**. You can see it by looking straight into the USB opening, and it is bright enough to **glow through the opening**. We blink it in §2.5. |
+| **(iii)** | **RESET button** (left spring button) | **Restarts PeeMo completely**, exactly like unplugging and replugging the USB cable, without touching the cable. The bare Pico 2 / 2W has no reset button of its own, so PeeMo adds one for you. |
+| **(iv)** | **BOOTSEL button** (right spring button) | Presses the Pico 2 / 2W's **BOOTSEL** button for you. Held while PeeMo starts, it puts the Pico into **firmware update mode**: it appears on your computer as a drive called **`RP2350`**, and you can drag a new firmware file onto it (that's how we install CircuitPython in §2.2). Once your program is running, it does nothing. |
+| **(v)** | **micro-USB** connector | The Pico 2 / 2W's USB port: power, the `CIRCUITPY` drive and the serial console, all through one cable. |
+| **(vi)** | **Onboard LED** (on the Pico 2 / 2W) | A small green LED inside PeeMo, right **next to the micro-USB connector**. You can see it by looking straight into the USB opening, and it is bright enough to **glow through the opening**. We blink it in §2.5. |
 
 > 💡 Note:
 > The two **spring buttons** work like **MENU** and **START** on the front: press the round tip at the end of each slot.
@@ -115,7 +115,7 @@ Two handy habits for the whole camp:
 
 ##### 2.1.1: 🧰 What You'll Need to get started:
 
-- Your assembled **PeeMo** (with an installed Raspberry Pi Pico 2 W)
+- Your assembled **PeeMo** (with an installed Raspberry Pi Pico 2 / 2W)
 - A **micro-USB** cable (a *data* cable, not charge-only)
 - (Optional) **3x AAA batteries**, to play without a cable
 - Thonny IDE (Download: https://thonny.org)
@@ -144,7 +144,7 @@ The Pico family is the easiest board in the world to flash: firmware is a single
 - a new drive called **`CIRCUITPY`** appears on your computer.
 
 > 💡 Note:
-> Use the **CircuitPython 11 for PeeMo** file, not the plain "Raspberry Pi Pico 2 W" download from circuitpython.org. Both are the same CircuitPython 11 (picogame included), but every CircuitPython download is made for one specific board. Only the PeeMo version knows about PeeMo's **various hardware**, its **friendly pin names** (like `board.BUTTON_A`) and its **SD card slot**.
+> Use the **CircuitPython 11 for PeeMo** file, not the plain "Raspberry Pi Pico 2 / 2W" download from circuitpython.org. Both are the same CircuitPython 11 (picogame included), but every CircuitPython download is made for one specific board. Only the PeeMo version knows about PeeMo's **various hardware**, its **friendly pin names** (like `board.BUTTON_A`) and its **SD card slot**.
 
 #### 2.3: Connecting with Thonny
 
@@ -152,7 +152,7 @@ The Pico family is the easiest board in the world to flash: firmware is a single
 2. Open **Thonny IDE**.
 3. Go to **Tools > Options > Interpreter** and set:
    - **Interpreter**: `CircuitPython (generic)`
-   - **Port**: select the serial port for your board (e.g. *Pico 2 W - CircuitPython CDC control*)
+   - **Port**: select the serial port for your board (e.g. *Pico 2 / 2W - CircuitPython CDC control*)
 4. Click **OK**. The REPL console (`>>>`) at the bottom of Thonny is now talking to PeeMo.
 
 To see every pin name your build exposes, type this into the REPL:
@@ -201,17 +201,17 @@ Do this **once right now** for the Starter Pack: copy its `settings.toml` to the
 
 #### 2.5: 👋🏻 Digital Output / Hello-World - Blinking the Onboard LED
 
-Before we embark on the full journey, we will do a quick test to verify that both hardware and software are set up correctly. Let's start with the **Hello-World of the embedded world**: blinking the Pico 2 W's onboard LED.
+Before we embark on the full journey, we will do a quick test to verify that both hardware and software are set up correctly. Let's start with the **Hello-World of the embedded world**: blinking the Pico 2 / 2W's onboard LED.
 
-The LED is on the Pico 2 W inside PeeMo, right **next to the micro-USB connector** (part **(vi)** in §1.4). Look straight into the USB opening on the rear, or just watch for its light glowing through the opening.
+The LED is on the Pico 2 / 2W inside PeeMo, right **next to the micro-USB connector** (part **(vi)** in §1.4). Look straight into the USB opening on the rear, or just watch for its light glowing through the opening.
 
 ![2.5.1 - LED_Location](assets/2.5.1%20-%20LED_Location.png)
 
 ##### 📍 LED Pin Mapping
 
-| PeeMo             | Pico 2 W Pin                         |
+| PeeMo             | Pico 2 / 2 W Pin                         |
 | ----------------- | ------------------------------------ |
-| Onboard Pico LED  | **`board.LED`** (via the wireless chip) |
+| Onboard Pico LED  | **`board.LED`** (`GP17` on Pico2 & via the wireless chip on Pico2 W) |
 
 🔧 In the code entry section of the `Thonny` IDE, insert the following code:
 
@@ -296,7 +296,7 @@ PeeMo has **ten** tactile push-buttons: a four-way D-pad, the A, B, X and Y acti
 
 ##### 📍 Button Pin Mapping
 
-| Button           | Pico 2 W Pin | Name in `board`        |
+| Button           | Pico 2 / 2W Pin | Name in `board`        |
 | ---------------- | ------------ | ---------------------- |
 | **D-pad Up**     | `GP17`       | `board.BUTTON_UP`      |
 | **D-pad Down**   | `GP18`       | `board.BUTTON_DOWN`    |
@@ -406,13 +406,13 @@ Press every button on PeeMo one by one, and check that each name appears on scre
 
 ##### 🖥️ How the Screen is Driven
 
-The Pico 2 W talks to the ST7789 over **SPI**, a fast serial bus, sending it a stream of pixel colours. Every pixel is a **16-bit colour (RGB565)**: 5 bits of red, 6 of green and 5 of blue, about 65 thousand colours.
+The Pico 2 / 2W talks to the ST7789 over **SPI**, a fast serial bus, sending it a stream of pixel colours. Every pixel is a **16-bit colour (RGB565)**: 5 bits of red, 6 of green and 5 of blue, about 65 thousand colours.
 
 The good news: CircuitPython already sets all of this up for PeeMo before your code even starts. The screen is ready and waiting as **`board.DISPLAY`**.
 
 ##### 📍 LCD Pin Mapping
 
-| LCD     | Pico 2 W Pin |
+| LCD     | Pico 2 / 2W Pin |
 | ------- | ------------ |
 | SCK     | **GP2**      |
 | MOSI    | **GP3**      |
@@ -573,7 +573,7 @@ Try moving the ball around. It works... but look closely: the movement is a litt
 
 ##### 🎶 How I²S Sound Works
 
-A simple buzzer can only make **square-wave beeps**: a pin switching on and off. PeeMo is different. The Pico 2 W sends real **digital audio**, a stream of numbers that describe the shape of the sound wave, thousands of times a second, over a 3-wire bus called **I²S** (Inter-IC Sound). The amplifier chip turns those numbers back into a smooth voltage and drives the speaker.
+A simple buzzer can only make **square-wave beeps**: a pin switching on and off. PeeMo is different. The Pico 2 / 2W sends real **digital audio**, a stream of numbers that describe the shape of the sound wave, thousands of times a second, over a 3-wire bus called **I²S** (Inter-IC Sound). The amplifier chip turns those numbers back into a smooth voltage and drives the speaker.
 
 That means we can play **any** sound: smooth sine tones, synthesizer notes, even recorded `.wav` files.
 
@@ -583,7 +583,7 @@ That means we can play **any** sound: smooth sine tones, synthesizer notes, even
 
 ##### 📍 Speaker Pin Mapping
 
-| I²S Amplifier | Pico 2 W Pin | Name in `board`   |
+| I²S Amplifier | Pico 2 / 2W Pin | Name in `board`   |
 | ------------- | ------------ | ----------------- |
 | BCLK          | **GP14**     | `board.I2S_BCLK`  |
 | LR (WS)       | **GP15**     | `board.I2S_WS`    |
@@ -713,7 +713,7 @@ At the end of Chapter 4 we hit the limit of `displayio`: one moving ball was alr
 
 **picogame** is the game engine that comes with **CircuitPython 11**. It has two parts:
 
-- **The engine, `picogame`**, is built into CircuitPython itself, so it is always there, nothing to install. It is written in **C** for speed, and it draws the screen in thin horizontal **strips** while the Pico 2 W's **DMA** hardware sends the previous strip to the LCD in the background, so drawing and sending happen at the same time.
+- **The engine, `picogame`**, is built into CircuitPython itself, so it is always there, nothing to install. It is written in **C** for speed, and it draws the screen in thin horizontal **strips** while the Pico 2 / 2W's **DMA** hardware sends the previous strip to the LCD in the background, so drawing and sending happen at the same time.
 - **The helper libraries** (`picogame_game`, `picogame_input`, `picogame_synth`...) are friendly Python libraries on top of the engine. Like other CircuitPython libraries they live in `CIRCUITPY/lib/`, and you already copied them there from the Starter Pack in §2.4.
 
 The picogame way of building a game:
@@ -1015,7 +1015,7 @@ PeeMo brings the I²C bus out through its **Grove** socket on:
 
 ##### 📍 I²C Pin Mapping
 
-| I²C | Pico 2 W Pin | Name in `board` |
+| I²C | Pico 2 / 2W Pin | Name in `board` |
 | --- | ------------ | --------------- |
 | SDA | **GP4**      | `board.SDA`     |
 | SCL | **GP5**      | `board.SCL`     |
@@ -1479,7 +1479,7 @@ So where do we save a **high score**, a **game save**, or a **log** of sensor re
 
 ##### 📍 SD Card Pin Mapping
 
-| SD Card      | Pico 2 W Pin | Name in `board`          |
+| SD Card      | Pico 2 / 2W Pin | Name in `board`          |
 | ------------ | ------------ | ------------------------ |
 | SCK          | **GP10**     | `board.SD_SCK`           |
 | MOSI         | **GP11**     | `board.SD_MOSI`          |
@@ -1513,7 +1513,7 @@ except OSError:
 - `os.listdir("/sd")` - Lists the files on the card.
 
 > 💡 Note:
-> While your computer is reading the card, PeeMo's screen can **lag** a little, because the Pico 2 W is busy sending the card's data over USB. It's worst just after you plug in, when your computer looks through the whole card (on a **Mac**, Spotlight indexes it). Ejecting the card's drive on your computer stops it, and keeping the card **private** (§8.4) avoids it completely.
+> While your computer is reading the card, PeeMo's screen can **lag** a little, because the Pico 2 / 2W is busy sending the card's data over USB. It's worst just after you plug in, when your computer looks through the whole card (on a **Mac**, Spotlight indexes it). Ejecting the card's drive on your computer stops it, and keeping the card **private** (§8.4) avoids it completely.
 
 > 💡 Note:
 > Seeing only **`placeholder.txt`**? That file is **not** on your card. `CIRCUITPY` itself has an empty `sd` folder (with `placeholder.txt` in it) waiting for a card. When a card is mounted, it covers that folder and you see the card's files instead. So `placeholder.txt` means **no card is mounted**. That's why we ask `storage.getmount()` and not just "is there an `sd` folder?".
@@ -1681,7 +1681,7 @@ So the TomatoCube welcome melody E5, D5, F#4 is `76`, `74`, `66`. Need a frequen
 | --------------------------------------------- | ------------------------------------------------------------ |
 | PeeMo is frozen and doesn't react            | Press the **RESET** button on PeeMo's rear side (§1.4). |
 | No `CIRCUITPY` drive appears                  | Use a **data** USB cable. Re-flash **CircuitPython 11 for PeeMo** (§2.2). |
-| `AttributeError: 'module' object has no attribute 'BUTTON_A'` | You are running CircuitPython for a different board (e.g. the plain Pico 2 W). Flash **CircuitPython 11 for PeeMo** (§2.2). |
+| `AttributeError: 'module' object has no attribute 'BUTTON_A'` | You are running CircuitPython for a different board (e.g. the plain Pico 2 / 2W). Flash **CircuitPython 11 for PeeMo** (§2.2). |
 | `ImportError: no module named 'picogame'`     | You are running CircuitPython 10 or older. Flash **CircuitPython 11 for PeeMo** (§2.2). |
 | `ImportError: no module named 'picogame_input'` | The picogame helper libraries are missing. Copy the Starter Pack's `lib/` files into `CIRCUITPY/lib/` (§2.4). |
 | `ValueError: incompatible .mpy file`          | A library was made for a different CircuitPython version. Use the **Bundle for Version 11.x** and the latest Starter Pack (§2.4). |
