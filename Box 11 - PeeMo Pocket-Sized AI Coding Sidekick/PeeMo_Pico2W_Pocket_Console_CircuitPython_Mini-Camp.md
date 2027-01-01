@@ -209,9 +209,9 @@ The LED is on the Pico 2 / 2W inside PeeMo, right **next to the micro-USB connec
 
 ##### 📍 LED Pin Mapping
 
-| PeeMo             | Pico 2 / 2 W Pin                         |
+| PeeMo             | Pico 2 / 2W Pin                         |
 | ----------------- | ------------------------------------ |
-| Onboard Pico LED  | **`board.LED`** (`GP17` on Pico2 & via the wireless chip on Pico2 W) |
+| Onboard Pico LED  | **`board.LED`** (`GP17` on Pico 2 & via the wireless chip on Pico 2W) |
 
 🔧 In the code entry section of the `Thonny` IDE, insert the following code:
 
@@ -237,7 +237,7 @@ while True:
 - `Direction.OUTPUT` - Set the MCU pin as output
 - `led.value = True/False` - Control the voltage on the pin, `True` is `HIGH` & `False` is `LOW`
 
-Hit `F5` or the green Run button, and when Thonny asks where to save, choose **CircuitPython device** and name the file `code.py`. If everything works, the green LED on the Pico 2 W should blink every half-second!
+Hit `F5` or the green Run button, and when Thonny asks where to save, choose **CircuitPython device** and name the file `code.py`. If everything works, the green LED on the Pico 2 / 2W should blink every half-second!
 
 > 💡 Note:
 > Because the onboard LED lives on the **wireless chip**, it can only be switched fully on or off. It cannot be dimmed with PWM.
